@@ -22,7 +22,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Project.Search
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SearchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/project/search{?action*,categoryId*,expand*,id*,keys*,maxResults*,orderBy*,properties*,propertyQuery*,query*,startAt*,status*,typeKey*}", pathParameters)
+        public SearchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/project/search{?action*,categoryId*,expand*,id*,keys*,maxResults*,nullsLast*,orderBy*,properties*,propertyQuery*,query*,startAt*,status*,typeKey*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Project.Search
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SearchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/project/search{?action*,categoryId*,expand*,id*,keys*,maxResults*,orderBy*,properties*,propertyQuery*,query*,startAt*,status*,typeKey*}", rawUrl)
+        public SearchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/project/search{?action*,categoryId*,expand*,id*,keys*,maxResults*,nullsLast*,orderBy*,properties*,propertyQuery*,query*,startAt*,status*,typeKey*}", rawUrl)
         {
         }
         /// <summary>
@@ -124,6 +124,9 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Project.Search
             /// <summary>The maximum number of items to return per page. Must be less than or equal to 100. If a value greater than 100 is provided, the `maxResults` parameter will default to 100.</summary>
             [QueryParameter("maxResults")]
             public int? MaxResults { get; set; }
+            /// <summary>EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by `lastIssueUpdatedTime`, in either direction. Ignored for other `orderBy` fields. Requires `expand=insight`, otherwise no project has issue update data to sort by.</summary>
+            [QueryParameter("nullsLast")]
+            public bool? NullsLast { get; set; }
             /// <summary>[Order](#ordering) the results by a field. *  `category` Sorts by project category. A complete list of category IDs is found using [Get all project categories](#api-rest-api-3-projectCategory-get). *  `issueCount` Sorts by the total number of issues in each project. *  `key` Sorts by project key. *  `lastIssueUpdatedTime` Sorts by the last issue update time. *  `name` Sorts by project name. *  `owner` Sorts by project lead. *  `archivedDate` EXPERIMENTAL. Sorts by project archived date. *  `deletedDate` EXPERIMENTAL. Sorts by project deleted date.</summary>
             [QueryParameter("orderBy")]
             public global::Soenneker.Jira.OpenApiClient.Models.SearchProjectsOrderByParameter? OrderBy { get; set; }

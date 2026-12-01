@@ -30314,7 +30314,7 @@
     },
     "termsOfService": "https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/",
     "title": "The Jira Cloud platform REST API",
-    "version": "1001.0.0-SNAPSHOT-b98c7080b2b5bfa1670476e0715f746ffa0c3df0"
+    "version": "1001.0.0-SNAPSHOT-4c5b7742497988c42e5ba404f90529bc2f992fb4"
   },
   "openapi": "3.0.1",
   "paths": {
@@ -71102,6 +71102,16 @@
             "name": "propertyQuery",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by \u0060lastIssueUpdatedTime\u0060, in either direction. Ignored for other \u0060orderBy\u0060 fields. Requires \u0060expand=insight\u0060, otherwise no project has issue update data to sort by.",
+            "in": "query",
+            "name": "nullsLast",
+            "schema": {
+              "default": false,
+              "description": "EXPERIMENTAL. Sort projects without a last issue update last when ordering by lastIssueUpdatedTime. Ignored for other orderBy fields. Requires expand=insight.",
+              "type": "boolean"
             }
           }
         ],
