@@ -121,9 +121,6 @@
       "AddIssueTypesToContext": {
         "additionalProperties": false,
         "properties": {
-          "defaultValue": {
-            "$ref": "#/components/schemas/CustomFieldContextDefaultValue"
-          },
           "isAnyIssueType": {
             "description": "Whether to replace applicability with all issue types. Mutually exclusive with specific issueTypeIds. Defaults to false.",
             "type": "boolean"
@@ -30314,7 +30311,7 @@
     },
     "termsOfService": "https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/",
     "title": "The Jira Cloud platform REST API",
-    "version": "1001.0.0-SNAPSHOT-4c5b7742497988c42e5ba404f90529bc2f992fb4"
+    "version": "1001.0.0-SNAPSHOT-680c8d018c8a274339997f5170ef519aaef5a745"
   },
   "openapi": "3.0.1",
   "paths": {
@@ -42091,7 +42088,7 @@
     "/rest/api/3/field/{fieldId}/context/{contextId}/issuetype": {
       "put": {
         "deprecated": false,
-        "description": "Adds issue types to a custom field context, appending the issue types to the issue types list.\n\nA custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \\{@code isAnyIssueType\\} is true. For sites that support defaults per issue type, a supplied \\{@code defaultValue\\} sets overrides for added IDs or the base default for all issue types. Omitted or null defaults leave stored defaults unchanged. Specific IDs and \\{@code isAnyIssueType=true\\} are mutually exclusive. Applicability and defaults update atomically.\n\nIf any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting \\{@code isAnyIssueType=true\\} when the context already applies to all issue types also returns HTTP 400, even when a default is supplied.\n\nThis API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Adds issue types to a custom field context, appending the issue types to the issue types list.\n\nA custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \\{@code isAnyIssueType\\} is true. Specific IDs and \\{@code isAnyIssueType=true\\} are mutually exclusive.\n\nIf any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting \\{@code isAnyIssueType=true\\} when the context already applies to all issue types also returns HTTP 400.\n\nThis API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "addIssueTypesToContext",
         "parameters": [
           {
