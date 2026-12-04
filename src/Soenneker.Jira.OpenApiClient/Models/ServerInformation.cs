@@ -30,6 +30,8 @@ namespace Soenneker.Jira.OpenApiClient.Models
             else if (parseNode.GetChildNode("displayUrl") is { } nullNodeDisplayUrl && nullNodeDisplayUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayUrl = null;
             if (parseNode.GetChildNode("displayUrlConfluence") is null) { _explicitNullValueDisplayUrlConfluence = default!; _explicitNullProperties?.Remove("displayUrlConfluence"); }
             else if (parseNode.GetChildNode("displayUrlConfluence") is { } nullNodeDisplayUrlConfluence && nullNodeDisplayUrlConfluence.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayUrlConfluence = null;
+            if (parseNode.GetChildNode("displayUrlCSMHelpSeeker") is null) { _explicitNullValueDisplayUrlCSMHelpSeeker = default!; _explicitNullProperties?.Remove("displayUrlCSMHelpSeeker"); }
+            else if (parseNode.GetChildNode("displayUrlCSMHelpSeeker") is { } nullNodeDisplayUrlCSMHelpSeeker && nullNodeDisplayUrlCSMHelpSeeker.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayUrlCSMHelpSeeker = null;
             if (parseNode.GetChildNode("displayUrlServicedeskHelpCenter") is null) { _explicitNullValueDisplayUrlServicedeskHelpCenter = default!; _explicitNullProperties?.Remove("displayUrlServicedeskHelpCenter"); }
             else if (parseNode.GetChildNode("displayUrlServicedeskHelpCenter") is { } nullNodeDisplayUrlServicedeskHelpCenter && nullNodeDisplayUrlServicedeskHelpCenter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayUrlServicedeskHelpCenter = null;
             if (parseNode.GetChildNode("healthChecks") is null) { _explicitNullValueHealthChecks = default!; _explicitNullProperties?.Remove("healthChecks"); }
@@ -93,6 +95,16 @@ namespace Soenneker.Jira.OpenApiClient.Models
 #else
         public string DisplayUrlConfluence { get => _explicitNullValueDisplayUrlConfluence; set { _explicitNullValueDisplayUrlConfluence = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("displayUrlConfluence"); else _explicitNullProperties?.Remove("displayUrlConfluence"); } }
         private string _explicitNullValueDisplayUrlConfluence = default!;
+#endif
+        /// <summary>The display URL of the CSM support site.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DisplayUrlCSMHelpSeeker { get => _explicitNullValueDisplayUrlCSMHelpSeeker; set { _explicitNullValueDisplayUrlCSMHelpSeeker = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("displayUrlCSMHelpSeeker"); else _explicitNullProperties?.Remove("displayUrlCSMHelpSeeker"); } }
+        private string? _explicitNullValueDisplayUrlCSMHelpSeeker = default!;
+#nullable restore
+#else
+        public string DisplayUrlCSMHelpSeeker { get => _explicitNullValueDisplayUrlCSMHelpSeeker; set { _explicitNullValueDisplayUrlCSMHelpSeeker = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("displayUrlCSMHelpSeeker"); else _explicitNullProperties?.Remove("displayUrlCSMHelpSeeker"); } }
+        private string _explicitNullValueDisplayUrlCSMHelpSeeker = default!;
 #endif
         /// <summary>The display URL of the Servicedesk Help Center.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -183,13 +195,14 @@ namespace Soenneker.Jira.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "baseUrl", n => { BaseUrl = n.GetStringValue(); } },
                 { "buildDate", n => { BuildDate = n.GetDateTimeOffsetValue(); } },
                 { "buildNumber", n => { BuildNumber = n.GetIntValue(); } },
                 { "deploymentType", n => { DeploymentType = n.GetStringValue(); } },
                 { "displayUrl", n => { DisplayUrl = n.GetStringValue(); } },
+                { "displayUrlCSMHelpSeeker", n => { DisplayUrlCSMHelpSeeker = n.GetStringValue(); } },
                 { "displayUrlConfluence", n => { DisplayUrlConfluence = n.GetStringValue(); } },
                 { "displayUrlServicedeskHelpCenter", n => { DisplayUrlServicedeskHelpCenter = n.GetStringValue(); } },
                 { "healthChecks", n => { HealthChecks = n.GetCollectionOfObjectValues<global::Soenneker.Jira.OpenApiClient.Models.HealthCheckResult>(global::Soenneker.Jira.OpenApiClient.Models.HealthCheckResult.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -214,6 +227,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
             writer.WriteStringValue("deploymentType", DeploymentType);
             writer.WriteStringValue("displayUrl", DisplayUrl);
             writer.WriteStringValue("displayUrlConfluence", DisplayUrlConfluence);
+            writer.WriteStringValue("displayUrlCSMHelpSeeker", DisplayUrlCSMHelpSeeker);
             writer.WriteStringValue("displayUrlServicedeskHelpCenter", DisplayUrlServicedeskHelpCenter);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Jira.OpenApiClient.Models.HealthCheckResult>("healthChecks", HealthChecks);
             writer.WriteStringValue("scmInfo", ScmInfo);

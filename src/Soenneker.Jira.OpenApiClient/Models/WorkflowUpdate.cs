@@ -18,6 +18,8 @@ namespace Soenneker.Jira.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("changeSummary") is null) { _explicitNullValueChangeSummary = default!; _explicitNullProperties?.Remove("changeSummary"); }
+            else if (parseNode.GetChildNode("changeSummary") is { } nullNodeChangeSummary && nullNodeChangeSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChangeSummary = null;
             if (parseNode.GetChildNode("defaultStatusMappings") is null) { _explicitNullValueDefaultStatusMappings = default!; _explicitNullProperties?.Remove("defaultStatusMappings"); }
             else if (parseNode.GetChildNode("defaultStatusMappings") is { } nullNodeDefaultStatusMappings && nullNodeDefaultStatusMappings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultStatusMappings = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
@@ -40,6 +42,16 @@ namespace Soenneker.Jira.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>A description of the changes made by this update, shown against the new version in the workflow&apos;s history. It can&apos;t contain control characters, and a blank value is treated as not provided.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChangeSummary { get => _explicitNullValueChangeSummary; set { _explicitNullValueChangeSummary = value; AdditionalData?.Remove("changeSummary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changeSummary"); else _explicitNullProperties?.Remove("changeSummary"); } }
+        private string? _explicitNullValueChangeSummary = default!;
+#nullable restore
+#else
+        public string ChangeSummary { get => _explicitNullValueChangeSummary; set { _explicitNullValueChangeSummary = value; AdditionalData?.Remove("changeSummary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changeSummary"); else _explicitNullProperties?.Remove("changeSummary"); } }
+        private string _explicitNullValueChangeSummary = default!;
+#endif
         /// <summary>The mapping of old to new status ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -153,8 +165,9 @@ namespace Soenneker.Jira.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
+                { "changeSummary", n => { ChangeSummary = n.GetStringValue(); } },
                 { "defaultStatusMappings", n => { DefaultStatusMappings = n.GetCollectionOfObjectValues<global::Soenneker.Jira.OpenApiClient.Models.StatusMigration>(global::Soenneker.Jira.OpenApiClient.Models.StatusMigration.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -173,6 +186,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("changeSummary", ChangeSummary);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Jira.OpenApiClient.Models.StatusMigration>("defaultStatusMappings", DefaultStatusMappings);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("id", Id);

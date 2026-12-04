@@ -5115,8 +5115,7 @@
         "required": [
           "accountId",
           "contextId",
-          "type",
-          "userFilter"
+          "type"
         ],
         "type": "object"
       },
@@ -5266,7 +5265,8 @@
             "uniqueItems": true
           },
           "versionOrder": {
-            "description": "The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are \u0060\u0022releasedFirst\u0022\u0060 and \u0060\u0022unreleasedFirst\u0022\u0060.",
+            "deprecated": true,
+            "description": "Legacy singular defaultValue API only. The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are \u0060\u0022releasedFirst\u0022\u0060 and \u0060\u0022unreleasedFirst\u0022\u0060.",
             "type": "string"
           }
         },
@@ -5379,7 +5379,8 @@
             "type": "string"
           },
           "versionOrder": {
-            "description": "The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are \u0060\u0022releasedFirst\u0022\u0060 and \u0060\u0022unreleasedFirst\u0022\u0060.",
+            "deprecated": true,
+            "description": "Legacy singular defaultValue API only. The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are \u0060\u0022releasedFirst\u0022\u0060 and \u0060\u0022unreleasedFirst\u0022\u0060.",
             "type": "string"
           }
         },
@@ -5558,8 +5559,7 @@
         "required": [
           "accountId",
           "contextId",
-          "type",
-          "userFilter"
+          "type"
         ],
         "type": "object"
       },
@@ -23113,6 +23113,10 @@
             "description": "The display URL of the Jira instance.",
             "type": "string"
           },
+          "displayUrlCSMHelpSeeker": {
+            "description": "The display URL of the CSM support site.",
+            "type": "string"
+          },
           "displayUrlConfluence": {
             "description": "The display URL of Confluence.",
             "type": "string"
@@ -26470,6 +26474,7 @@
         "type": "object"
       },
       "UserFilter": {
+        "deprecated": true,
         "description": "Filter for a User Picker (single) custom field.",
         "properties": {
           "enabled": {
@@ -27522,6 +27527,26 @@
         },
         "type": "object"
       },
+      "WorkflowChangeSummary": {
+        "additionalProperties": false,
+        "description": "A description of the changes that a workflow update made, provided by a user.",
+        "properties": {
+          "fromVersion": {
+            "description": "The workflow version that the update was made from.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "summary": {
+            "description": "The description of the changes.",
+            "type": "string"
+          },
+          "writtenAt": {
+            "description": "The timestamp when the description was last written.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "WorkflowCompoundCondition": {
         "description": "A compound workflow transition rule condition. This object returns \u0060nodeType\u0060 as \u0060compound\u0060.",
         "properties": {
@@ -27709,6 +27734,14 @@
         "additionalProperties": false,
         "description": "The workflow stored for the specified version.",
         "properties": {
+          "changeSummary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowChangeSummary"
+              }
+            ],
+            "description": "The description of the changes made by the update that created this workflow version. This is omitted if no description was provided."
+          },
           "created": {
             "type": "string"
           },
@@ -27827,6 +27860,14 @@
         "additionalProperties": false,
         "description": "A single entry in the WorkflowHistoryPage.",
         "properties": {
+          "changeSummary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowChangeSummary"
+              }
+            ],
+            "description": "The description of the changes made by the update that created this workflow version. This is omitted if no description was provided, or if the version is an intermediate workflow state."
+          },
           "isIntermediate": {
             "description": "Whether the version is an intermediate workflow state, sometimes created during workflow updates.",
             "type": "boolean"
@@ -29491,6 +29532,12 @@
         "description": "The details of the workflows to update.",
         "maximum": 20,
         "properties": {
+          "changeSummary": {
+            "description": "A description of the changes made by this update, shown against the new version in the workflow\u0027s history. It can\u0027t contain control characters, and a blank value is treated as not provided.",
+            "maxLength": 2048,
+            "nullable": true,
+            "type": "string"
+          },
           "defaultStatusMappings": {
             "description": "The mapping of old to new status ID.",
             "items": {
@@ -30311,7 +30358,7 @@
     },
     "termsOfService": "https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/",
     "title": "The Jira Cloud platform REST API",
-    "version": "1001.0.0-SNAPSHOT-d713ece3f72f745ec2fe8b0200ffa61aa4bacb39"
+    "version": "1001.0.0-SNAPSHOT-46831ff5698f6e11eac9cb4841e4f2b84df2f950"
   },
   "openapi": "3.0.1",
   "paths": {
@@ -41283,7 +41330,7 @@
     "/rest/api/3/field/{fieldId}/context/defaultValues": {
       "get": {
         "deprecated": false,
-        "description": "Returns a paginated list of default values grouped by custom field context.\n\nEach context includes its base default with \u0060isAnyIssueType=true\u0060, even in a restricted context or when unset (\u0060value: null\u0060). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by \\{@code issueTypeId\\} limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.\n\nThe value object on each entry is the same polymorphic \u0060CustomFieldContextDefaultValueBean\u0060 exposed by the deprecated \u0060GET /defaultValue\u0060 endpoint - its concrete subtype depends on the custom field\u0027s type (see the list of supported types on that endpoint).\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Returns a paginated list of default values grouped by custom field context.\n\nEach context includes its base default with \u0060isAnyIssueType=true\u0060, even in a restricted context or when unset (\u0060value: null\u0060). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by \\{@code issueTypeId\\} limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.\n\nThe value object on each entry is the same polymorphic \u0060CustomFieldContextDefaultValueBean\u0060 exposed by the deprecated \u0060GET /defaultValue\u0060 endpoint - its concrete subtype depends on the custom field\u0027s type (see the list of supported types on that endpoint). The response omits the picker settings \u0060versionOrder\u0060 and \u0060userFilter\u0060.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "getContextDefaultValues",
         "parameters": [
           {
@@ -41416,7 +41463,7 @@
       },
       "put": {
         "deprecated": false,
-        "description": "Updates default values for individual issue types in custom field contexts.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\nEach entry targets either one issue type through \\{@code issueTypeId\\}, or the catch-all configuration through \\{@code isAnyIssueType=true\\}. Null clears the base default. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to \\{@code set\\}, which requires a value. \\{@code operation=\u0022removeOverride\u0022\\} requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.",
+        "description": "Updates default values for individual issue types in custom field contexts.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\nEach entry targets either one issue type through \\{@code issueTypeId\\}, or the catch-all configuration through \\{@code isAnyIssueType=true\\}. Null clears the base default. The value may omit \u0060versionOrder\u0060 and \u0060userFilter\u0060 or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to \\{@code set\\}, which requires a value. \\{@code operation=\u0022removeOverride\u0022\\} requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.",
         "operationId": "setContextDefaultValues",
         "parameters": [
           {
@@ -63281,7 +63328,7 @@
         ],
         "x-atlassian-data-security-policy": [
           {
-            "app-access-rule-exempt": true
+            "app-access-rule-exempt": false
           }
         ],
         "x-atlassian-oauth2-scopes": [
@@ -64730,7 +64777,7 @@
         ],
         "x-atlassian-data-security-policy": [
           {
-            "app-access-rule-exempt": true
+            "app-access-rule-exempt": false
           }
         ],
         "x-atlassian-oauth2-scopes": [
@@ -71083,7 +71130,7 @@
             }
           },
           {
-            "description": "EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list.",
+            "description": "A list of project properties to return for the project. This parameter accepts a comma-separated list.",
             "in": "query",
             "name": "properties",
             "schema": {
@@ -71094,7 +71141,7 @@
             }
           },
           {
-            "description": "EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of \u0060nested\u0060 from \u0060{\u0022something\u0022:{\u0022nested\u0022:1,\u0022other\u0022:2}}\u0060 use \u0060[thepropertykey].something.nested=1\u0060. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that \u0060thepropertykey\u0060 is only returned when included in \u0060properties\u0060.",
+            "description": "A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of \u0060nested\u0060 from \u0060{\u0022something\u0022:{\u0022nested\u0022:1,\u0022other\u0022:2}}\u0060 use \u0060[thepropertykey].something.nested=1\u0060. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that \u0060thepropertykey\u0060 is only returned when included in \u0060properties\u0060.",
             "in": "query",
             "name": "propertyQuery",
             "schema": {
@@ -87415,7 +87462,7 @@
           "200": {
             "content": {
               "application/json": {
-                "example": "{\u0022statuses\u0022:[{\u0022description\u0022:\u0022An example status description.\u0022,\u0022id\u0022:\u002210003\u0022,\u0022name\u0022:\u0022To Do\u0022,\u0022scope\u0022:{\u0022type\u0022:\u0022GLOBAL\u0022},\u0022statusCategory\u0022:\u0022To Do Category\u0022,\u0022statusReference\u0022:\u002210003\u0022}],\u0022workflows\u0022:[{\u0022created\u0022:\u00222025-10-20 02:32:12.410331\u0022,\u0022description\u0022:\u0022An example workflow description.\u0022,\u0022id\u0022:\u0022c5ef565c-1b1e-427e-bc3b-e677b0dc027c\u0022,\u0022lastUpdateAuthorAAID\u0022:\u0022123456789\u0022,\u0022name\u0022:\u0022Example Workflow\u0022,\u0022scope\u0022:{\u0022type\u0022:\u0022GLOBAL\u0022},\u0022startPointLayout\u0022:{\u0022x\u0022:20.0,\u0022y\u0022:40.0},\u0022statuses\u0022:[{\u0022deprecated\u0022:false,\u0022layout\u0022:{\u0022x\u0022:10.0,\u0022y\u0022:20.0},\u0022properties\u0022:{},\u0022statusReference\u0022:\u002210003\u0022}],\u0022transitions\u0022:[],\u0022updated\u0022:\u00222025-11-21 03:20:39.15096\u0022,\u0022version\u0022:{\u0022id\u0022:\u002293a7cb12-c503-442a-9e09-654eb7f4dfe2\u0022,\u0022versionNumber\u0022:4}}]}",
+                "example": "{\u0022statuses\u0022:[{\u0022description\u0022:\u0022An example status description.\u0022,\u0022id\u0022:\u002210003\u0022,\u0022name\u0022:\u0022To Do\u0022,\u0022scope\u0022:{\u0022type\u0022:\u0022GLOBAL\u0022},\u0022statusCategory\u0022:\u0022To Do Category\u0022,\u0022statusReference\u0022:\u002210003\u0022}],\u0022workflows\u0022:[{\u0022changeSummary\u0022:{\u0022fromVersion\u0022:3,\u0022summary\u0022:\u0022Added a Done status and a transition to it.\u0022,\u0022writtenAt\u0022:\u00222025-11-21 03:20:39.672\u0022},\u0022created\u0022:\u00222025-10-20 02:32:12.410331\u0022,\u0022description\u0022:\u0022An example workflow description.\u0022,\u0022id\u0022:\u0022c5ef565c-1b1e-427e-bc3b-e677b0dc027c\u0022,\u0022lastUpdateAuthorAAID\u0022:\u0022123456789\u0022,\u0022name\u0022:\u0022Example Workflow\u0022,\u0022scope\u0022:{\u0022type\u0022:\u0022GLOBAL\u0022},\u0022startPointLayout\u0022:{\u0022x\u0022:20.0,\u0022y\u0022:40.0},\u0022statuses\u0022:[{\u0022deprecated\u0022:false,\u0022layout\u0022:{\u0022x\u0022:10.0,\u0022y\u0022:20.0},\u0022properties\u0022:{},\u0022statusReference\u0022:\u002210003\u0022}],\u0022transitions\u0022:[],\u0022updated\u0022:\u00222025-11-21 03:20:39.15096\u0022,\u0022version\u0022:{\u0022id\u0022:\u002293a7cb12-c503-442a-9e09-654eb7f4dfe2\u0022,\u0022versionNumber\u0022:4}}]}",
                 "schema": {
                   "$ref": "#/components/schemas/WorkflowHistoryReadResponseDTO"
                 }
@@ -87500,7 +87547,7 @@
           "200": {
             "content": {
               "application/json": {
-                "example": "{\u0022entries\u0022:[{\u0022isIntermediate\u0022:false,\u0022workflowId\u0022:\u0022c5ef565c-1b1e-427e-bc3b-e677b0dc027c\u0022,\u0022workflowVersion\u0022:4,\u0022writtenAt\u0022:\u00222025-11-20 02:21:19.598\u0022},{\u0022isIntermediate\u0022:true,\u0022workflowId\u0022:\u0022c5ef565c-1b1e-427e-bc3b-e677b0dc027c\u0022,\u0022workflowVersion\u0022:3,\u0022writtenAt\u0022:\u00222025-11-19 02:23:17.465\u0022}]}",
+                "example": "{\u0022entries\u0022:[{\u0022changeSummary\u0022:{\u0022fromVersion\u0022:3,\u0022summary\u0022:\u0022Added a Done status and a transition to it.\u0022,\u0022writtenAt\u0022:\u00222025-11-20 02:21:20.112\u0022},\u0022isIntermediate\u0022:false,\u0022workflowId\u0022:\u0022c5ef565c-1b1e-427e-bc3b-e677b0dc027c\u0022,\u0022workflowVersion\u0022:4,\u0022writtenAt\u0022:\u00222025-11-20 02:21:19.598\u0022},{\u0022isIntermediate\u0022:true,\u0022workflowId\u0022:\u0022c5ef565c-1b1e-427e-bc3b-e677b0dc027c\u0022,\u0022workflowVersion\u0022:3,\u0022writtenAt\u0022:\u00222025-11-19 02:23:17.465\u0022}]}",
                 "schema": {
                   "$ref": "#/components/schemas/WorkflowHistoryListResponseDTO"
                 }
@@ -89446,6 +89493,7 @@
                 ],
                 "workflows": [
                   {
+                    "changeSummary": "Added a Done status and a transition to it.",
                     "defaultStatusMappings": [
                       {
                         "newStatusReference": "10011",
@@ -89659,6 +89707,7 @@
                   ],
                   "workflows": [
                     {
+                      "changeSummary": "Added a Done status and a transition to it.",
                       "defaultStatusMappings": [
                         {
                           "newStatusReference": "10011",

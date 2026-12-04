@@ -18,6 +18,8 @@ namespace Soenneker.Jira.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("changeSummary") is null) { _explicitNullValueChangeSummary = default!; _explicitNullProperties?.Remove("changeSummary"); }
+            else if (parseNode.GetChildNode("changeSummary") is { } nullNodeChangeSummary && nullNodeChangeSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChangeSummary = null;
             if (parseNode.GetChildNode("isIntermediate") is null) { _explicitNullValueIsIntermediate = default!; _explicitNullProperties?.Remove("isIntermediate"); }
             else if (parseNode.GetChildNode("isIntermediate") is { } nullNodeIsIntermediate && nullNodeIsIntermediate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsIntermediate = null;
             if (parseNode.GetChildNode("workflowId") is null) { _explicitNullValueWorkflowId = default!; _explicitNullProperties?.Remove("workflowId"); }
@@ -28,6 +30,16 @@ namespace Soenneker.Jira.OpenApiClient.Models
             else if (parseNode.GetChildNode("writtenAt") is { } nullNodeWrittenAt && nullNodeWrittenAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WrittenAt = null;
         }
 
+        /// <summary>The description of the changes made by the update that created this workflow version. This is omitted if no description was provided, or if the version is an intermediate workflow state.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryItemDtoChangeSummary? ChangeSummary { get => _explicitNullValueChangeSummary; set { _explicitNullValueChangeSummary = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changeSummary"); else _explicitNullProperties?.Remove("changeSummary"); } }
+        private global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryItemDtoChangeSummary? _explicitNullValueChangeSummary = default!;
+#nullable restore
+#else
+        public global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryItemDtoChangeSummary ChangeSummary { get => _explicitNullValueChangeSummary; set { _explicitNullValueChangeSummary = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changeSummary"); else _explicitNullProperties?.Remove("changeSummary"); } }
+        private global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryItemDtoChangeSummary _explicitNullValueChangeSummary = default!;
+#endif
         /// <summary>Whether the version is an intermediate workflow state, sometimes created during workflow updates.</summary>
         public bool? IsIntermediate { get => _explicitNullValueIsIntermediate; set { _explicitNullValueIsIntermediate = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isIntermediate"); else _explicitNullProperties?.Remove("isIntermediate"); } }
         private bool? _explicitNullValueIsIntermediate = default!;
@@ -70,8 +82,9 @@ namespace Soenneker.Jira.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "changeSummary", n => { ChangeSummary = n.GetObjectValue<global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryItemDtoChangeSummary>(global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryItemDtoChangeSummary.CreateFromDiscriminatorValue); } },
                 { "isIntermediate", n => { IsIntermediate = n.GetBoolValue(); } },
                 { "workflowId", n => { WorkflowId = n.GetStringValue(); } },
                 { "workflowVersion", n => { WorkflowVersion = n.GetLongValue(); } },
@@ -85,6 +98,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryItemDtoChangeSummary>("changeSummary", ChangeSummary);
             writer.WriteBoolValue("isIntermediate", IsIntermediate);
             writer.WriteStringValue("workflowId", WorkflowId);
             writer.WriteLongValue("workflowVersion", WorkflowVersion);

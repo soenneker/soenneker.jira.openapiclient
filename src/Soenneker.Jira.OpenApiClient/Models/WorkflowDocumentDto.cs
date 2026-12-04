@@ -18,6 +18,8 @@ namespace Soenneker.Jira.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("changeSummary") is null) { _explicitNullValueChangeSummary = default!; _explicitNullProperties?.Remove("changeSummary"); }
+            else if (parseNode.GetChildNode("changeSummary") is { } nullNodeChangeSummary && nullNodeChangeSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChangeSummary = null;
             if (parseNode.GetChildNode("created") is null) { _explicitNullValueCreated = default!; _explicitNullProperties?.Remove("created"); }
             else if (parseNode.GetChildNode("created") is { } nullNodeCreated && nullNodeCreated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Created = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
@@ -44,6 +46,16 @@ namespace Soenneker.Jira.OpenApiClient.Models
             else if (parseNode.GetChildNode("version") is { } nullNodeVersion && nullNodeVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Version = null;
         }
 
+        /// <summary>The description of the changes made by the update that created this workflow version. This is omitted if no description was provided.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Jira.OpenApiClient.Models.WorkflowDocumentDtoChangeSummary? ChangeSummary { get => _explicitNullValueChangeSummary; set { _explicitNullValueChangeSummary = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changeSummary"); else _explicitNullProperties?.Remove("changeSummary"); } }
+        private global::Soenneker.Jira.OpenApiClient.Models.WorkflowDocumentDtoChangeSummary? _explicitNullValueChangeSummary = default!;
+#nullable restore
+#else
+        public global::Soenneker.Jira.OpenApiClient.Models.WorkflowDocumentDtoChangeSummary ChangeSummary { get => _explicitNullValueChangeSummary; set { _explicitNullValueChangeSummary = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changeSummary"); else _explicitNullProperties?.Remove("changeSummary"); } }
+        private global::Soenneker.Jira.OpenApiClient.Models.WorkflowDocumentDtoChangeSummary _explicitNullValueChangeSummary = default!;
+#endif
         /// <summary>The created property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -180,8 +192,9 @@ namespace Soenneker.Jira.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
+                { "changeSummary", n => { ChangeSummary = n.GetObjectValue<global::Soenneker.Jira.OpenApiClient.Models.WorkflowDocumentDtoChangeSummary>(global::Soenneker.Jira.OpenApiClient.Models.WorkflowDocumentDtoChangeSummary.CreateFromDiscriminatorValue); } },
                 { "created", n => { Created = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -203,6 +216,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Jira.OpenApiClient.Models.WorkflowDocumentDtoChangeSummary>("changeSummary", ChangeSummary);
             writer.WriteStringValue("created", Created);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("id", Id);

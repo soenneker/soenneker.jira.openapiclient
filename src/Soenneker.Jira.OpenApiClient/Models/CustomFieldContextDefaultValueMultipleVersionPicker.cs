@@ -60,7 +60,8 @@ namespace Soenneker.Jira.OpenApiClient.Models
         public List<string> VersionIds { get => _explicitNullValueVersionIds; set { _explicitNullValueVersionIds = value; AdditionalData?.Remove("versionIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("versionIds"); else _explicitNullProperties?.Remove("versionIds"); } }
         private List<string> _explicitNullValueVersionIds = default!;
 #endif
-        /// <summary>The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `&quot;releasedFirst&quot;` and `&quot;unreleasedFirst&quot;`.</summary>
+        /// <summary>Legacy singular defaultValue API only. The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `&quot;releasedFirst&quot;` and `&quot;unreleasedFirst&quot;`.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? VersionOrder { get => _explicitNullValueVersionOrder; set { _explicitNullValueVersionOrder = value; AdditionalData?.Remove("versionOrder"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("versionOrder"); else _explicitNullProperties?.Remove("versionOrder"); } }

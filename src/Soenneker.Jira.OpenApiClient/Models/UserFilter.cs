@@ -10,6 +10,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
     /// <summary>
     /// Filter for a User Picker (single) custom field.
     /// </summary>
+    [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UserFilter : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {

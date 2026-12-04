@@ -61,6 +61,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
         private string _explicitNullValueType = default!;
 #endif
         /// <summary>Filter for a User Picker (single) custom field.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Jira.OpenApiClient.Models.UserFilter? UserFilter { get => _explicitNullValueUserFilter; set { _explicitNullValueUserFilter = value; AdditionalData?.Remove("userFilter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("userFilter"); else _explicitNullProperties?.Remove("userFilter"); } }

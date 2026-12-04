@@ -130,7 +130,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Project.Search
             /// <summary>[Order](#ordering) the results by a field. *  `category` Sorts by project category. A complete list of category IDs is found using [Get all project categories](#api-rest-api-3-projectCategory-get). *  `issueCount` Sorts by the total number of issues in each project. *  `key` Sorts by project key. *  `lastIssueUpdatedTime` Sorts by the last issue update time. *  `name` Sorts by project name. *  `owner` Sorts by project lead. *  `archivedDate` EXPERIMENTAL. Sorts by project archived date. *  `deletedDate` EXPERIMENTAL. Sorts by project deleted date.</summary>
             [QueryParameter("orderBy")]
             public global::Soenneker.Jira.OpenApiClient.Models.SearchProjectsOrderByParameter? OrderBy { get; set; }
-            /// <summary>EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list.</summary>
+            /// <summary>A list of project properties to return for the project. This parameter accepts a comma-separated list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("properties")]
@@ -140,7 +140,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Project.Search
             [QueryParameter("properties")]
             public string[] Properties { get; set; }
 #endif
-            /// <summary>EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{&quot;something&quot;:{&quot;nested&quot;:1,&quot;other&quot;:2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.</summary>
+            /// <summary>A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{&quot;something&quot;:{&quot;nested&quot;:1,&quot;other&quot;:2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("propertyQuery")]
