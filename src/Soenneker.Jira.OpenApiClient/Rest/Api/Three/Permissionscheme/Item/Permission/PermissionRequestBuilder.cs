@@ -65,7 +65,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Permissionscheme.Item.Perm
             return await RequestAdapter.SendAsync<global::Soenneker.Jira.OpenApiClient.Models.PermissionGrants>(requestInfo, global::Soenneker.Jira.OpenApiClient.Models.PermissionGrants.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a permission grant in a permission scheme.**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+        /// Creates a permission grant in a permission scheme.For a group custom field grant, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types.**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Jira.OpenApiClient.Models.PermissionGrant"/></returns>
         /// <param name="body">Details about a permission granted to a user or group.</param>
@@ -111,7 +111,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Permissionscheme.Item.Perm
             return requestInfo;
         }
         /// <summary>
-        /// Creates a permission grant in a permission scheme.**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+        /// Creates a permission grant in a permission scheme.For a group custom field grant, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types.**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Details about a permission granted to a user or group.</param>
@@ -159,7 +159,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Permissionscheme.Item.Perm
 #endif
         }
         /// <summary>
-        /// Creates a permission grant in a permission scheme.**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+        /// Creates a permission grant in a permission scheme.For a group custom field grant, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types.**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PermissionRequestBuilderPostQueryParameters 

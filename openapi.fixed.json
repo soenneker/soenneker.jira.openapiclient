@@ -11,7 +11,7 @@
       "name": "Apache 2.0",
       "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "1001.0.0-SNAPSHOT-46831ff5698f6e11eac9cb4841e4f2b84df2f950"
+    "version": "1001.0.0-SNAPSHOT-4559e3c2efd15c7d59864d4e2927a798d37809dc"
   },
   "servers": [
     {
@@ -9482,7 +9482,7 @@
           "Jira expressions"
         ],
         "summary": "Evaluate Jira expression using enhanced search API",
-        "description": "Evaluates a Jira expression and returns its value. The difference between this and \u0060eval\u0060 is that this endpoint uses the enhanced search API when evaluating JQL queries. This API is eventually consistent, unlike the strongly consistent \u0060eval\u0060 API. This allows for better performance and scalability. In addition, this API\u0027s response for JQL evaluation is based on a scrolling view (backed by a \u0060nextPageToken\u0060) instead of a paginated view (backed by \u0060startAt\u0060 and \u0060totalCount\u0060).\n\nThis resource can be used to test Jira expressions that you plan to use elsewhere, or to fetch data in a flexible way. Consult the [Jira expressions documentation](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/) for more details.\n\n#### Context variables ####\n\nThe following context variables are available to Jira expressions evaluated by this resource. Their presence depends on various factors; usually you need to manually request them in the context object sent in the payload, but some of them are added automatically under certain conditions.\n\n *  \u0060user\u0060 ([User](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user)): The current user. Always available and equal to \u0060null\u0060 if the request is anonymous.\n *  \u0060app\u0060 ([App](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#app)): The [Connect app](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) that made the request. Available only for authenticated requests made by Connect apps (read more here: [Authentication for Connect apps](https://developer.atlassian.com/cloud/jira/platform/security-for-connect-apps/)).\n *  \u0060issue\u0060 ([Issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): The current issue. Available only when the issue is provided in the request context object.\n *  \u0060issues\u0060 ([List](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#list) of [Issues](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): A collection of issues matching a JQL query. Available only when JQL is provided in the request context object.\n *  \u0060project\u0060 ([Project](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#project)): The current project. Available only when the project is provided in the request context object.\n *  \u0060sprint\u0060 ([Sprint](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#sprint)): The current sprint. Available only when the sprint is provided in the request context object.\n *  \u0060board\u0060 ([Board](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#board)): The current board. Available only when the board is provided in the request context object.\n *  \u0060serviceDesk\u0060 ([ServiceDesk](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#servicedesk)): The current service desk. Available only when the service desk is provided in the request context object.\n *  \u0060customerRequest\u0060 ([CustomerRequest](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#customerrequest)): The current customer request. Available only when the customer request is provided in the request context object.\n\nIn addition, you can pass custom context variables along with their types. You can then access them from the Jira expression by key. You can use the following variables in a custom context:\n\n *  \u0060user\u0060: A [user](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user) specified as an Atlassian account ID.\n *  \u0060issue\u0060: An [issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue) specified by ID or key. All the fields of the issue object are available in the Jira expression.\n *  \u0060json\u0060: A JSON object containing custom content.\n *  \u0060list\u0060: A JSON list of \u0060user\u0060, \u0060issue\u0060, or \u0060json\u0060 variable types.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required**: None. However, an expression may return different results for different users depending on their permissions. For example, different users may see different comments on the same issue.  \nPermission to access Jira Software is required to access Jira Software context variables (\u0060board\u0060 and \u0060sprint\u0060) or fields (for example, \u0060issue.sprint\u0060).",
+        "description": "Evaluates a Jira expression and returns its value. The difference between this and \u0060eval\u0060 is that this endpoint uses the enhanced search API when evaluating JQL queries. This API is eventually consistent, unlike the strongly consistent \u0060eval\u0060 API. This allows for better performance and scalability. In addition, this API\u0027s response for JQL evaluation is based on a scrolling view (backed by a \u0060nextPageToken\u0060) instead of a paginated view (backed by \u0060startAt\u0060 and \u0060totalCount\u0060).\n\nThis resource can be used to test Jira expressions that you plan to use elsewhere, or to fetch data in a flexible way. Consult the [Jira expressions documentation](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/) for more details.\n\n#### Context variables ####\n\nThe following context variables are available to Jira expressions evaluated by this resource. Their presence depends on various factors; usually you need to manually request them in the context object sent in the payload, but some of them are added automatically under certain conditions.\n\n *  \u0060user\u0060 ([User](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user)): The current user. Always available and equal to \u0060null\u0060 if the request is anonymous.\n *  \u0060app\u0060 ([App](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#app)): The [Connect app](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) that made the request. Available only for authenticated requests made by Connect apps (read more here: [Authentication for Connect apps](https://developer.atlassian.com/cloud/jira/platform/security-for-connect-apps/)).\n *  \u0060issue\u0060 ([Issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): The current issue. Available only when the issue is provided in the request context object.\n *  \u0060issues\u0060 ([List](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#list) of [Issues](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): A collection of issues matching a JQL query. Available only when JQL is provided in the request context object.\n *  \u0060project\u0060 ([Project](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#project)): The current project. Available only when the project is provided in the request context object.\n *  \u0060sprint\u0060 ([Sprint](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#sprint)): The current sprint. Available only when the sprint is provided in the request context object.\n *  \u0060board\u0060 ([Board](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#board)): The current board. Available only when the board is provided in the request context object.\n *  \u0060serviceDesk\u0060 ([ServiceDesk](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#servicedesk)): The current service desk. Available only when the service desk is provided in the request context object.\n *  \u0060customerRequest\u0060 ([CustomerRequest](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#customerrequest)): The current customer request. Available only when the customer request is provided in the request context object.\n\nIn addition, you can pass custom context variables along with their types. You can then access them from the Jira expression by key. You can use the following variables in a custom context:\n\n *  \u0060user\u0060: A [user](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user) specified as an Atlassian account ID.\n *  \u0060issue\u0060: An [issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue) specified by ID or key. All the fields of the issue object are available in the Jira expression.\n *  \u0060json\u0060: A JSON object containing custom content.\n *  \u0060list\u0060: A JSON list of \u0060user\u0060, \u0060issue\u0060, or \u0060json\u0060 variable types.\n\nThis operation can be accessed anonymously. **Anonymous access is deprecated and will be removed on 7 June 2027.** After that date, anonymous requests will be rejected and requests must be authenticated. Until then, anonymous responses include \u0060Deprecation\u0060, \u0060Sunset\u0060, and \u0060Link\u0060 headers. [More details](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3612)\n\n**[Permissions](#permissions) required**: None. However, an expression may return different results for different users depending on their permissions. For example, different users may see different comments on the same issue.  \nPermission to access Jira Software is required to access Jira Software context variables (\u0060board\u0060 and \u0060sprint\u0060) or fields (for example, \u0060issue.sprint\u0060).",
         "operationId": "EvaluateJsisJiraExpression",
         "parameters": [
           {
@@ -11192,7 +11192,7 @@
           "Issue custom field contexts"
         ],
         "summary": "Get default values for a custom field grouped by context and issue type",
-        "description": "Returns a paginated list of default values grouped by custom field context.\n\nEach context includes its base default with \u0060isAnyIssueType=true\u0060, even in a restricted context or when unset (\u0060value: null\u0060). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by \\{@code issueTypeId\\} limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.\n\nThe value object on each entry is the same polymorphic \u0060CustomFieldContextDefaultValueBean\u0060 exposed by the deprecated \u0060GET /defaultValue\u0060 endpoint - its concrete subtype depends on the custom field\u0027s type (see the list of supported types on that endpoint). The response omits the picker settings \u0060versionOrder\u0060 and \u0060userFilter\u0060.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Returns a paginated list of default values grouped by custom field context.\n\nEach context includes its base default with \u0060isAnyIssueType=true\u0060, even in a restricted context or when unset (\u0060value: null\u0060). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by \u0060issueTypeId\u0060 limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.\n\nThe value object on each entry is the same polymorphic \u0060CustomFieldContextDefaultValueBean\u0060 exposed by the deprecated \u0060GET /defaultValue\u0060 endpoint - its concrete subtype depends on the custom field\u0027s type (see the list of supported types on that endpoint). The response omits the picker settings \u0060versionOrder\u0060 and \u0060userFilter\u0060.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "GetContextDefaultValues",
         "parameters": [
           {
@@ -11332,13 +11332,13 @@
           "Issue custom field contexts"
         ],
         "summary": "Set default values for a custom field by context and issue type",
-        "description": "Updates default values for individual issue types in custom field contexts.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\nEach entry targets either one issue type through \\{@code issueTypeId\\}, or the catch-all configuration through \\{@code isAnyIssueType=true\\}. Null clears the base default. The value may omit \u0060versionOrder\u0060 and \u0060userFilter\u0060 or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to \\{@code set\\}, which requires a value. \\{@code operation=\u0022removeOverride\u0022\\} requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.",
+        "description": "Updates default values for individual issue types in custom field contexts.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\nEach entry targets either one issue type through \u0060issueTypeId\u0060, or the catch-all configuration through \u0060isAnyIssueType=true\u0060. Null clears the base default. The value may omit \u0060versionOrder\u0060 and \u0060userFilter\u0060 or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to \u0060set\u0060, which requires a value. \u0060operation=\u0022removeOverride\u0022\u0060 requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.",
         "operationId": "SetContextDefaultValues",
         "parameters": [
           {
             "name": "fieldId",
             "in": "path",
-            "description": "The ID of the custom field, for example \\{@code customfield\\_10000\\}.",
+            "description": "The ID of the custom field, for example \u0060customfield_10000\u0060.",
             "required": true,
             "schema": {
               "type": "string"
@@ -12085,7 +12085,7 @@
           "Issue custom field contexts"
         ],
         "summary": "Add issue types to context",
-        "description": "Adds issue types to a custom field context, appending the issue types to the issue types list.\n\nA custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \\{@code isAnyIssueType\\} is true. Specific IDs and \\{@code isAnyIssueType=true\\} are mutually exclusive.\n\nIf any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting \\{@code isAnyIssueType=true\\} when the context already applies to all issue types also returns HTTP 400.\n\nThis API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Adds issue types to a custom field context, appending the issue types to the issue types list.\n\nA custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \u0060isAnyIssueType\u0060 is true. Specific IDs and \u0060isAnyIssueType=true\u0060 are mutually exclusive.\n\nIf any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting \u0060isAnyIssueType=true\u0060 when the context already applies to all issue types also returns HTTP 400.\n\nThis API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "AddIssueTypesToContext",
         "parameters": [
           {
@@ -24968,7 +24968,7 @@
           "Issue watchers"
         ],
         "summary": "Add watcher",
-        "description": "Adds a user as a watcher of an issue by passing the account ID of the user. For example, \u0060\u00225b10ac8d82e05b22cc7d4ef5\u0022\u0060. If no user is specified the calling user is added.\n\nThis operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.\n *  To add users other than themselves to the watchlist, *Manage watcher list* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.",
+        "description": "Adds a user as a watcher of an issue by passing the account ID of the user. For example, \u0060\u00225b10ac8d82e05b22cc7d4ef5\u0022\u0060. If no user is specified the calling user is added.\n\nThis operation is idempotent. If the user is already a watcher of the issue, the request succeeds and makes no change, so there is no need to check the watcher list before calling it.\n\nThis operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.\n *  To add users other than themselves to the watchlist, *Manage watcher list* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.",
         "operationId": "AddWatcher",
         "parameters": [
           {
@@ -24994,7 +24994,7 @@
         },
         "responses": {
           "204": {
-            "description": "Returned if the request is successful.",
+            "description": "Returned if the request is successful, including when the user is already a watcher of the issue.",
             "content": {
               "application/json": {
                 "schema": {
@@ -25016,7 +25016,7 @@
             "description": "Returned if the issue or the user is not found or the user does not have permission to view the issue."
           },
           "200": {
-            "description": "Returned if the request is successful.",
+            "description": "Returned if the request is successful, including when the user is already a watcher of the issue.",
             "content": {
               "application/json": {
                 "schema": {
@@ -27248,7 +27248,7 @@
           "Issue security schemes"
         ],
         "summary": "Create issue security scheme",
-        "description": "Creates a security scheme with security scheme levels and levels\u0027 members. You can create up to 100 security scheme levels and security scheme levels\u0027 members per request.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Creates a security scheme with security scheme levels and levels\u0027 members. You can create up to 100 security scheme levels and security scheme levels\u0027 members per request.\n\nFor \u0060groupCF\u0060 members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return \u0060400 Bad Request\u0060. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "CreateIssueSecurityScheme",
         "requestBody": {
           "content": {
@@ -27290,7 +27290,7 @@
             }
           },
           "400": {
-            "description": "Returned if the request is invalid.",
+            "description": "Returned if the request is invalid, including when a \u0060groupCF\u0060 member references a custom field type deprecated for group grants.",
             "content": {
               "application/json": {
                 "schema": {
@@ -27989,7 +27989,7 @@
           "Issue security schemes"
         ],
         "summary": "Search issue security schemes",
-        "description": "Returns a [paginated](#pagination) list of issue security schemes.  \nIf you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use \\{@link IssueSecuritySchemeResource\\#searchProjectsUsingSecuritySchemes(String, String, Set, Set)\\} to obtain all projects related to scheme.\n\nOnly issue security schemes in the context of classic projects are returned.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Returns a [paginated](#pagination) list of issue security schemes.  \nIf you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use [Get projects using issue security schemes](#api-rest-api-3-issuesecurityschemes-project-get) to obtain all projects related to scheme.\n\nOnly issue security schemes in the context of classic projects are returned.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "SearchSecuritySchemes",
         "parameters": [
           {
@@ -28531,7 +28531,7 @@
           "Issue security schemes"
         ],
         "summary": "Add issue security levels",
-        "description": "Adds levels and levels\u0027 members to the issue security scheme. You can add up to 100 levels per request.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Adds levels and levels\u0027 members to the issue security scheme. You can add up to 100 levels per request.\n\nFor \u0060groupCF\u0060 members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return \u0060400 Bad Request\u0060. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "AddSecurityLevel",
         "parameters": [
           {
@@ -28584,7 +28584,7 @@
             }
           },
           "400": {
-            "description": "Returned if the request is invalid.",
+            "description": "Returned if the request is invalid, including when a \u0060groupCF\u0060 member references a custom field type deprecated for group grants.",
             "content": {
               "application/json": {
                 "schema": {
@@ -28918,7 +28918,7 @@
           "Issue security schemes"
         ],
         "summary": "Add issue security level members",
-        "description": "Adds members to the issue security level. You can add up to 100 members per request.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Adds members to the issue security level. You can add up to 100 members per request.\n\nFor a \u0060groupCF\u0060 member, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return \u0060400 Bad Request\u0060. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types. This validation does not remove existing members or prevent their retrieval or removal.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "AddSecurityLevelMembers",
         "parameters": [
           {
@@ -28973,7 +28973,7 @@
             }
           },
           "400": {
-            "description": "Returned if the request is invalid.",
+            "description": "Returned if the request is invalid, including when a \u0060groupCF\u0060 member references a custom field type deprecated for group grants.",
             "content": {
               "application/json": {
                 "schema": {
@@ -35731,7 +35731,7 @@
           "Permission schemes"
         ],
         "summary": "Get all permission schemes",
-        "description": "Returns all permission schemes.\n\n### About permission schemes and grants ###\n\nA permission scheme is a collection of permission grants. A permission grant consists of a \u0060holder\u0060 and a \u0060permission\u0060.\n\n#### Holder object ####\n\nThe \u0060holder\u0060 object contains information about the user or group being granted the permission. For example, the *Administer projects* permission is granted to a group named *Teams in space administrators*. In this case, the type is \u0060\u0022type\u0022: \u0022group\u0022\u0060, and the parameter is the group name, \u0060\u0022parameter\u0022: \u0022Teams in space administrators\u0022\u0060 and the value is group ID, \u0060\u0022value\u0022: \u0022ca85fac0-d974-40ca-a615-7af99c48d24f\u0022\u0060.\n\nThe \u0060holder\u0060 object is defined by the following properties:\n\n *  \u0060type\u0060 Identifies the user or group (see the list of types below).\n *  \u0060parameter\u0060 As a group\u0027s name can change, use of \u0060value\u0060 is recommended. The value of this property depends on the \u0060type\u0060. For example, if the \u0060type\u0060 is a group, then you need to specify the group name.\n *  \u0060value\u0060 The value of this property depends on the \u0060type\u0060. If the \u0060type\u0060 is a group, then you need to specify the group ID. For other \u0060type\u0060 it has the same value as \u0060parameter\u0060\n\nThe following \u0060types\u0060 are available. The expected values for \u0060parameter\u0060 and \u0060value\u0060 are given in parentheses (some types may not have a \u0060parameter\u0060 or \u0060value\u0060):\n\n *  \u0060anyone\u0060 Grant for anonymous users.\n *  \u0060applicationRole\u0060 Grant for users with access to the specified application (application name, application name). See [Update product access settings](https://confluence.atlassian.com/x/3YxjL) for more information.\n *  \u0060assignee\u0060 Grant for the user currently assigned to an issue.\n *  \u0060group\u0060 Grant for the specified group (\u0060parameter\u0060 : group name, \u0060value\u0060 : group ID).\n *  \u0060groupCustomField\u0060 Grant for a user in the group selected in the specified custom field (\u0060parameter\u0060 : custom field ID, \u0060value\u0060 : custom field ID).\n *  \u0060projectLead\u0060 Grant for a project lead.\n *  \u0060projectRole\u0060 Grant for the specified project role (\u0060parameter\u0060 :project role ID, \u0060value\u0060 : project role ID).\n *  \u0060reporter\u0060 Grant for the user who reported the issue.\n *  \u0060sd.customer.portal.only\u0060 Jira Service Desk only. Grants customers permission to access the customer portal but not Jira. See [Customizing Jira Service Desk permissions](https://confluence.atlassian.com/x/24dKLg) for more information.\n *  \u0060user\u0060 Grant for the specified user (\u0060parameter\u0060 : user ID - historically this was the userkey but that is deprecated and the account ID should be used, \u0060value\u0060 : user ID).\n *  \u0060userCustomField\u0060 Grant for a user selected in the specified custom field (\u0060parameter\u0060 : custom field ID, \u0060value\u0060 : custom field ID).\n\n#### Built-in permissions ####\n\nThe [built-in Jira permissions](https://confluence.atlassian.com/x/yodKLg) are listed below. Apps can also define custom permissions. See the [project permission](https://developer.atlassian.com/cloud/jira/platform/modules/project-permission/) and [global permission](https://developer.atlassian.com/cloud/jira/platform/modules/global-permission/) module documentation for more information.\n\n**Administration permissions**\n\n *  \u0060ADMINISTER_PROJECTS\u0060\n *  \u0060EDIT_WORKFLOW\u0060\n *  \u0060EDIT_ISSUE_LAYOUT\u0060\n\n**Project permissions**\n\n *  \u0060BROWSE_PROJECTS\u0060\n *  \u0060MANAGE_SPRINTS_PERMISSION\u0060 (Jira Software only)\n *  \u0060SERVICEDESK_AGENT\u0060 (Jira Service Desk only)\n *  \u0060VIEW_DEV_TOOLS\u0060 (Jira Software only)\n *  \u0060VIEW_READONLY_WORKFLOW\u0060\n\n**Issue permissions**\n\n *  \u0060ASSIGNABLE_USER\u0060\n *  \u0060ASSIGN_ISSUES\u0060\n *  \u0060CLOSE_ISSUES\u0060\n *  \u0060CREATE_ISSUES\u0060\n *  \u0060DELETE_ISSUES\u0060\n *  \u0060EDIT_ISSUES\u0060\n *  \u0060LINK_ISSUES\u0060\n *  \u0060MODIFY_REPORTER\u0060\n *  \u0060MOVE_ISSUES\u0060\n *  \u0060RESOLVE_ISSUES\u0060\n *  \u0060SCHEDULE_ISSUES\u0060\n *  \u0060SET_ISSUE_SECURITY\u0060\n *  \u0060TRANSITION_ISSUES\u0060\n\n**Voters and watchers permissions**\n\n *  \u0060MANAGE_WATCHERS\u0060\n *  \u0060VIEW_VOTERS_AND_WATCHERS\u0060\n\n**Comments permissions**\n\n *  \u0060ADD_COMMENTS\u0060\n *  \u0060DELETE_ALL_COMMENTS\u0060\n *  \u0060DELETE_OWN_COMMENTS\u0060\n *  \u0060EDIT_ALL_COMMENTS\u0060\n *  \u0060EDIT_OWN_COMMENTS\u0060\n\n**Attachments permissions**\n\n *  \u0060CREATE_ATTACHMENTS\u0060\n *  \u0060DELETE_ALL_ATTACHMENTS\u0060\n *  \u0060DELETE_OWN_ATTACHMENTS\u0060\n\n**Time tracking permissions**\n\n *  \u0060DELETE_ALL_WORKLOGS\u0060\n *  \u0060DELETE_OWN_WORKLOGS\u0060\n *  \u0060EDIT_ALL_WORKLOGS\u0060\n *  \u0060EDIT_OWN_WORKLOGS\u0060\n *  \u0060WORK_ON_ISSUES\u0060\n\n**[Permissions](#permissions) required:** Permission to access Jira.",
+        "description": "Returns all permission schemes.\n\n### About permission schemes and grants ###\n\nA permission scheme is a collection of permission grants. A permission grant consists of a \u0060holder\u0060 and a \u0060permission\u0060.\n\n#### Holder object ####\n\nThe \u0060holder\u0060 object contains information about the user or group being granted the permission. For example, the *Administer projects* permission is granted to a group named *Teams in space administrators*. In this case, the type is \u0060\u0022type\u0022: \u0022group\u0022\u0060, and the parameter is the group name, \u0060\u0022parameter\u0022: \u0022Teams in space administrators\u0022\u0060 and the value is group ID, \u0060\u0022value\u0022: \u0022ca85fac0-d974-40ca-a615-7af99c48d24f\u0022\u0060.\n\nThe \u0060holder\u0060 object is defined by the following properties:\n\n *  \u0060type\u0060 Identifies the user or group (see the list of types below).\n *  \u0060parameter\u0060 As a group\u0027s name can change, use of \u0060value\u0060 is recommended. The value of this property depends on the \u0060type\u0060. For example, if the \u0060type\u0060 is a group, then you need to specify the group name.\n *  \u0060value\u0060 The value of this property depends on the \u0060type\u0060. If the \u0060type\u0060 is a group, then you need to specify the group ID. For other \u0060type\u0060 it has the same value as \u0060parameter\u0060\n\nThe following \u0060types\u0060 are available. The expected values for \u0060parameter\u0060 and \u0060value\u0060 are given in parentheses (some types may not have a \u0060parameter\u0060 or \u0060value\u0060):\n\n *  \u0060anyone\u0060 Grant for anonymous users.\n *  \u0060applicationRole\u0060 Grant for users with access to the specified application (application name, application name). See [Update product access settings](https://confluence.atlassian.com/x/3YxjL) for more information.\n *  \u0060assignee\u0060 Grant for the user currently assigned to an issue.\n *  \u0060group\u0060 Grant for the specified group (\u0060parameter\u0060 : group name, \u0060value\u0060 : group ID).\n *  \u0060groupCustomField\u0060 Grant for a user in the group selected in the specified custom field (\u0060parameter\u0060 : custom field ID, \u0060value\u0060 : custom field ID).\n *  \u0060projectLead\u0060 Grant for a project lead.\n *  \u0060projectRole\u0060 Grant for the specified project role (\u0060parameter\u0060 :project role ID, \u0060value\u0060 : project role ID).\n *  \u0060reporter\u0060 Grant for the user who reported the issue.\n *  \u0060sd.customer.portal.only\u0060 Jira Service Desk only. Grants customers permission to access the customer portal but not Jira. See [Customizing Jira Service Desk permissions](https://confluence.atlassian.com/x/24dKLg) for more information.\n *  \u0060user\u0060 Grant for the specified user (\u0060parameter\u0060 : user ID - historically this was the userkey but that is deprecated and the account ID should be used, \u0060value\u0060 : user ID).\n *  \u0060userCustomField\u0060 Grant for a user selected in the specified custom field (\u0060parameter\u0060 : custom field ID, \u0060value\u0060 : custom field ID).\n\n#### Group custom field grants ####\n\nFor new \u0060groupCustomField\u0060 grants, use a Group Picker (single group) or Group Picker (multiple groups) custom field. The following custom field types are deprecated for group grants:\n\n *  Select List (single choice)\n *  Select List (multiple choices)\n *  Radio Buttons\n *  Checkboxes\n *  Date Time Picker\n *  Short text (plain text only), previously Text Field (single line)\n *  Category\n *  Epic Status\n\nRequests that create group custom field grants referencing these types return \u0060400 Bad Request\u0060. This restriction also applies to \u0060groupCF\u0060 members added to issue security levels. It does not deprecate these field types for other uses or change user custom field grants.\n\nThis validation does not remove existing grants or prevent their retrieval or deletion.\n\n#### Built-in permissions ####\n\nThe [built-in Jira permissions](https://confluence.atlassian.com/x/yodKLg) are listed below. Apps can also define custom permissions. See the [project permission](https://developer.atlassian.com/cloud/jira/platform/modules/project-permission/) and [global permission](https://developer.atlassian.com/cloud/jira/platform/modules/global-permission/) module documentation for more information.\n\n**Administration permissions**\n\n *  \u0060ADMINISTER_PROJECTS\u0060\n *  \u0060EDIT_WORKFLOW\u0060\n *  \u0060EDIT_ISSUE_LAYOUT\u0060\n\n**Project permissions**\n\n *  \u0060BROWSE_PROJECTS\u0060\n *  \u0060MANAGE_SPRINTS_PERMISSION\u0060 (Jira Software only)\n *  \u0060SERVICEDESK_AGENT\u0060 (Jira Service Desk only)\n *  \u0060VIEW_DEV_TOOLS\u0060 (Jira Software only)\n *  \u0060VIEW_READONLY_WORKFLOW\u0060\n\n**Issue permissions**\n\n *  \u0060ASSIGNABLE_USER\u0060\n *  \u0060ASSIGN_ISSUES\u0060\n *  \u0060CLOSE_ISSUES\u0060\n *  \u0060CREATE_ISSUES\u0060\n *  \u0060DELETE_ISSUES\u0060\n *  \u0060EDIT_ISSUES\u0060\n *  \u0060LINK_ISSUES\u0060\n *  \u0060MODIFY_REPORTER\u0060\n *  \u0060MOVE_ISSUES\u0060\n *  \u0060RESOLVE_ISSUES\u0060\n *  \u0060SCHEDULE_ISSUES\u0060\n *  \u0060SET_ISSUE_SECURITY\u0060\n *  \u0060TRANSITION_ISSUES\u0060\n\n**Voters and watchers permissions**\n\n *  \u0060MANAGE_WATCHERS\u0060\n *  \u0060VIEW_VOTERS_AND_WATCHERS\u0060\n\n**Comments permissions**\n\n *  \u0060ADD_COMMENTS\u0060\n *  \u0060DELETE_ALL_COMMENTS\u0060\n *  \u0060DELETE_OWN_COMMENTS\u0060\n *  \u0060EDIT_ALL_COMMENTS\u0060\n *  \u0060EDIT_OWN_COMMENTS\u0060\n\n**Attachments permissions**\n\n *  \u0060CREATE_ATTACHMENTS\u0060\n *  \u0060DELETE_ALL_ATTACHMENTS\u0060\n *  \u0060DELETE_OWN_ATTACHMENTS\u0060\n\n**Time tracking permissions**\n\n *  \u0060DELETE_ALL_WORKLOGS\u0060\n *  \u0060DELETE_OWN_WORKLOGS\u0060\n *  \u0060EDIT_ALL_WORKLOGS\u0060\n *  \u0060EDIT_OWN_WORKLOGS\u0060\n *  \u0060WORK_ON_ISSUES\u0060\n\n**[Permissions](#permissions) required:** Permission to access Jira.",
         "operationId": "GetAllPermissionSchemes",
         "parameters": [
           {
@@ -35806,7 +35806,7 @@
           "Permission schemes"
         ],
         "summary": "Create permission scheme",
-        "description": "Creates a new permission scheme. You can create a permission scheme with or without defining a set of permission grants.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Creates a new permission scheme. You can create a permission scheme with or without defining a set of permission grants.\n\nFor group custom field grants, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return \u0060400 Bad Request\u0060. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "CreatePermissionScheme",
         "parameters": [
           {
@@ -35856,7 +35856,7 @@
             }
           },
           "400": {
-            "description": "Returned if the request is invalid."
+            "description": "Returned if the request is invalid, including when a group custom field grant references a custom field type deprecated for group grants."
           },
           "401": {
             "description": "Returned if the authentication credentials are incorrect or missing."
@@ -36091,7 +36091,7 @@
           "Permission schemes"
         ],
         "summary": "Update permission scheme",
-        "description": "Updates a permission scheme. Below are some important things to note when using this resource:\n\n *  If a permissions list is present in the request, then it is set in the permission scheme, overwriting *all existing* grants.\n *  If you want to update only the name and description, then do not send a permissions list in the request.\n *  Sending an empty list will remove all permission grants from the permission scheme.\n\nIf you want to add or delete a permission grant instead of updating the whole list, see [Create permission grant](#api-rest-api-3-permissionscheme-schemeId-permission-post) or [Delete permission scheme entity](#api-rest-api-3-permissionscheme-schemeId-permission-permissionId-delete).\n\nSee [About permission schemes and grants](../api-group-permission-schemes/#about-permission-schemes-and-grants) for more details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Updates a permission scheme. Below are some important things to note when using this resource:\n\n *  If a permissions list is present in the request, then it is set in the permission scheme, overwriting *all existing* grants.\n *  If you want to update only the name and description, then do not send a permissions list in the request.\n *  Sending an empty list will remove all permission grants from the permission scheme.\n *  New group custom field grants referencing deprecated field types return \u0060400 Bad Request\u0060. Use Group Picker (single group) or Group Picker (multiple groups) custom fields. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types. Existing grants that are unchanged in the request are not rejected by this validation.\n\nIf you want to add or delete a permission grant instead of updating the whole list, see [Create permission grant](#api-rest-api-3-permissionscheme-schemeId-permission-post) or [Delete permission scheme entity](#api-rest-api-3-permissionscheme-schemeId-permission-permissionId-delete).\n\nSee [About permission schemes and grants](../api-group-permission-schemes/#about-permission-schemes-and-grants) for more details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "UpdatePermissionScheme",
         "parameters": [
           {
@@ -36148,6 +36148,9 @@
                 "example": "{\u0022description\u0022:\u0022description\u0022,\u0022id\u0022:10000,\u0022name\u0022:\u0022Example permission scheme\u0022,\u0022permissions\u0022:[{\u0022holder\u0022:{\u0022expand\u0022:\u0022group\u0022,\u0022parameter\u0022:\u0022jira-core-users\u0022,\u0022type\u0022:\u0022group\u0022,\u0022value\u0022:\u0022ca85fac0-d974-40ca-a615-7af99c48d24f\u0022},\u0022id\u0022:10000,\u0022permission\u0022:\u0022ADMINISTER_PROJECTS\u0022,\u0022self\u0022:\u0022https://your-domain.atlassian.net/rest/api/3/permissionscheme/permission/10000\u0022}],\u0022self\u0022:\u0022https://your-domain.atlassian.net/rest/api/3/permissionscheme/10000\u0022}"
               }
             }
+          },
+          "400": {
+            "description": "Returned if the request is invalid, including when a new group custom field grant references a custom field type deprecated for group grants."
           },
           "401": {
             "description": "Returned if the authentication credentials are incorrect or missing."
@@ -36303,7 +36306,7 @@
           "Permission schemes"
         ],
         "summary": "Create permission grant",
-        "description": "Creates a permission grant in a permission scheme.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "Creates a permission grant in a permission scheme.\n\nFor a group custom field grant, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return \u0060400 Bad Request\u0060. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "CreatePermissionGrant",
         "parameters": [
           {
@@ -36357,7 +36360,7 @@
             }
           },
           "400": {
-            "description": "Returned if the value for expand is invalid or the same permission grant is present."
+            "description": "Returned if the value for expand is invalid, the same permission grant is present, or a group custom field grant references a custom field type deprecated for group grants."
           },
           "401": {
             "description": "Returned if the authentication credentials are incorrect or missing."
@@ -38472,7 +38475,7 @@
           "Policies"
         ],
         "summary": "Get all policies",
-        "description": "Returns a paginated summary of all known policies, including their names, descriptions, and which projects each policy is assigned to.\n\nOmit cursor for the first page and pass the returned \\{@code nextPageCursor\\} for subsequent pages. The legacy \\{@code startAt\\} and \\{@code total\\} fields are null because an offset and total are not available in cursor mode.",
+        "description": "Returns a paginated summary of all known policies, including their names, descriptions, and which projects each policy is assigned to.\n\nOmit cursor for the first page and pass the returned \u0060nextPageCursor\u0060 for subsequent pages. The legacy \u0060startAt\u0060 and \u0060total\u0060 fields are null because an offset and total are not available in cursor mode.",
         "operationId": "ListPolicies",
         "parameters": [
           {
@@ -41717,7 +41720,7 @@
           {
             "name": "projectId",
             "in": "query",
-            "description": "optional - The \\{@link String\\} containing the project key linked to the custom template to retrieve",
+            "description": "optional - The project key linked to the custom template to retrieve",
             "schema": {
               "type": "string"
             }
@@ -41725,7 +41728,7 @@
           {
             "name": "templateKey",
             "in": "query",
-            "description": "optional - The \\{@link String\\} containing the key of the custom template to retrieve",
+            "description": "optional - The key of the custom template to retrieve",
             "schema": {
               "type": "string"
             }
@@ -41791,7 +41794,7 @@
           {
             "name": "templateKey",
             "in": "query",
-            "description": "The \\{@link String\\} containing the key of the custom template to remove",
+            "description": "The key of the custom template to remove",
             "required": true,
             "schema": {
               "type": "string"
@@ -58855,14 +58858,6 @@
             }
           },
           {
-            "name": "draft",
-            "in": "query",
-            "description": "**Deprecated:** Whether draft or published workflows are returned. If not provided, both workflow types are returned. The \u0027draft\u0027 parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "expand",
             "in": "query",
             "description": "Use [expand](#expansion) to include additional information in the response. This parameter accepts \u0060transition\u0060, which, for each rule, returns information about the transition the rule is assigned to.",
@@ -58948,7 +58943,7 @@
           "Workflow transition rules"
         ],
         "summary": "Update workflow transition rule configurations",
-        "description": "Updates configuration of workflow transition rules. The following rule types are supported:\n\n *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)\n *  [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/)\n *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)\n\nOnly rules created by the calling [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) app can be updated.\n\nTo assist with app migration, this operation can be used to:\n\n *  Disable a rule.\n *  Add a \u0060tag\u0060. Use this to filter rules in the [Get workflow transition rule configurations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-transition-rules/#api-rest-api-3-workflow-rule-config-get).\n\nRules are enabled if the \u0060disabled\u0060 parameter is not provided.\n\n**Note:** The \u0060draft\u0060 parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).\n\n**[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation.",
+        "description": "Updates configuration of workflow transition rules. The following rule types are supported:\n\n *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)\n *  [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/)\n *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)\n\nOnly rules created by the calling [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) app can be updated.\n\nTo assist with app migration, this operation can be used to:\n\n *  Disable a rule.\n *  Add a \u0060tag\u0060. Use this to filter rules in the [Get workflow transition rule configurations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-transition-rules/#api-rest-api-3-workflow-rule-config-get).\n\nRules are enabled if the \u0060disabled\u0060 parameter is not provided.\n\n**[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation.",
         "operationId": "UpdateWorkflowTransitionRuleConfigurations",
         "requestBody": {
           "content": {
@@ -59007,7 +59002,7 @@
                 "schema": {
                   "$ref": "#/components/schemas/WorkflowTransitionRulesUpdateErrors"
                 },
-                "example": "{\u0022updateResults\u0022:[{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Workflow with one rule not updated\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{\u0022example-rule-id\u0022:[\u0022The rule with this id does not exist: example-rule-id\u0022]},\u0022updateErrors\u0022:[]},{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Workflow with all rules successfully updated\u0022,\u0022draft\u0022:true},\u0022ruleUpdateErrors\u0022:{},\u0022updateErrors\u0022:[]},{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Non-existing workflow\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{},\u0022updateErrors\u0022:[\u0022Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}\u0022]}]}"
+                "example": "{\u0022updateResults\u0022:[{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Workflow with one rule not updated\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{\u0022example-rule-id\u0022:[\u0022The rule with this id does not exist: example-rule-id\u0022]},\u0022updateErrors\u0022:[]},{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Workflow with all rules successfully updated\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{},\u0022updateErrors\u0022:[]},{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Non-existing workflow\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{},\u0022updateErrors\u0022:[\u0022Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}\u0022]}]}"
               }
             }
           },
@@ -59075,7 +59070,7 @@
           "Workflow transition rules"
         ],
         "summary": "Delete workflow transition rule configurations",
-        "description": "Deletes workflow transition rules from one or more workflows. These rule types are supported:\n\n *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)\n *  [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/)\n *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)\n\nOnly rules created by the calling Connect app can be deleted.\n\n**Note:** The \u0060draft\u0060 parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).\n\n**[Permissions](#permissions) required:** Only Connect apps can use this operation.",
+        "description": "Deletes workflow transition rules from one or more workflows. These rule types are supported:\n\n *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)\n *  [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/)\n *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)\n\nOnly rules created by the calling Connect app can be deleted.\n\n**[Permissions](#permissions) required:** Only Connect apps can use this operation.",
         "operationId": "DeleteWorkflowTransitionRuleConfigurations",
         "requestBody": {
           "content": {
@@ -59110,7 +59105,7 @@
                 "schema": {
                   "$ref": "#/components/schemas/WorkflowTransitionRulesUpdateErrors"
                 },
-                "example": "{\u0022updateResults\u0022:[{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Workflow with one rule not updated\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{\u0022example-rule-id\u0022:[\u0022The rule with this id does not exist: example-rule-id\u0022]},\u0022updateErrors\u0022:[]},{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Workflow with all rules successfully updated\u0022,\u0022draft\u0022:true},\u0022ruleUpdateErrors\u0022:{},\u0022updateErrors\u0022:[]},{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Non-existing workflow\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{},\u0022updateErrors\u0022:[\u0022Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}\u0022]}]}"
+                "example": "{\u0022updateResults\u0022:[{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Workflow with one rule not updated\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{\u0022example-rule-id\u0022:[\u0022The rule with this id does not exist: example-rule-id\u0022]},\u0022updateErrors\u0022:[]},{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Workflow with all rules successfully updated\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{},\u0022updateErrors\u0022:[]},{\u0022workflowId\u0022:{\u0022name\u0022:\u0022Non-existing workflow\u0022,\u0022draft\u0022:false},\u0022ruleUpdateErrors\u0022:{},\u0022updateErrors\u0022:[\u0022Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}\u0022]}]}"
               }
             }
           },
@@ -75341,11 +75336,697 @@
             "nullable": true
           },
           "value": {
-            "$ref": "#/components/schemas/CustomFieldContextDefaultValue"
+            "$ref": "#/components/schemas/IssueTypeDefaultValueValue"
           }
         },
         "additionalProperties": false,
         "description": "A default value associated with an issue type within a context."
+      },
+      "IssueTypeDefaultValueCascadingOptionPayload": {
+        "required": [
+          "optionId",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "cascadingOptionId": {
+            "type": "string",
+            "description": "The ID of the default cascading option."
+          },
+          "optionId": {
+            "type": "string",
+            "description": "The ID of the default option."
+          },
+          "type": {
+            "$ref": "#/components/schemas/OptionCascadingType"
+          }
+        },
+        "description": "The default value for a cascading select custom field."
+      },
+      "IssueTypeDefaultValueDatePickerPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "The default date in ISO format. Ignored if \u0060useCurrent\u0060 is true."
+          },
+          "type": {
+            "$ref": "#/components/schemas/DatepickerType"
+          },
+          "useCurrent": {
+            "type": "boolean",
+            "description": "Whether to use the current date.",
+            "default": false
+          }
+        },
+        "description": "The default value for a Date custom field."
+      },
+      "IssueTypeDefaultValueDateTimePickerPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "dateTime": {
+            "type": "string",
+            "description": "The default date-time in ISO format. Ignored if \u0060useCurrent\u0060 is true."
+          },
+          "type": {
+            "$ref": "#/components/schemas/DatetimepickerType"
+          },
+          "useCurrent": {
+            "type": "boolean",
+            "description": "Whether to use the current date.",
+            "default": false
+          }
+        },
+        "description": "The default value for a date time custom field."
+      },
+      "IssueTypeDefaultValueFloatPayload": {
+        "required": [
+          "number",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "number",
+            "description": "The default floating-point number.",
+            "format": "double"
+          },
+          "type": {
+            "$ref": "#/components/schemas/FloatValueType"
+          }
+        },
+        "description": "Default value for a float (number) custom field."
+      },
+      "IssueTypeDefaultValueForgeDateFieldPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "The default date in ISO format. Ignored if \u0060useCurrent\u0060 is true."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ForgeDateType"
+          },
+          "useCurrent": {
+            "type": "boolean",
+            "description": "Whether to use the current date.",
+            "default": false
+          }
+        },
+        "description": "The default value for a Forge date custom field."
+      },
+      "IssueTypeDefaultValueForgeDateTimeFieldPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "dateTime": {
+            "type": "string",
+            "description": "The default date-time in ISO format. Ignored if \u0060useCurrent\u0060 is true."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ForgeDatetimeType"
+          },
+          "useCurrent": {
+            "type": "boolean",
+            "description": "Whether to use the current date.",
+            "default": false
+          }
+        },
+        "description": "The default value for a Forge date time custom field."
+      },
+      "IssueTypeDefaultValueForgeGroupFieldPayload": {
+        "required": [
+          "groupId",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string",
+            "description": "The ID of the the default group."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ForgeGroupType"
+          }
+        },
+        "description": "The default value for a Forge group custom field."
+      },
+      "IssueTypeDefaultValueForgeMultiGroupFieldPayload": {
+        "required": [
+          "groupIds",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "groupIds": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The IDs of the default groups."
+            },
+            "description": "The IDs of the default groups."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ForgeGroupListType"
+          }
+        },
+        "description": "The default value for a Forge collection of groups custom field."
+      },
+      "IssueTypeDefaultValueForgeMultiStringFieldPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ForgeStringListType"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "List of string values. The maximum length for a value is 254 characters."
+            },
+            "description": "List of string values. The maximum length for a value is 254 characters."
+          }
+        },
+        "description": "The default text for a Forge collection of strings custom field."
+      },
+      "IssueTypeDefaultValueForgeMultiUserFieldPayload": {
+        "required": [
+          "accountIds",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "accountIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The IDs of the default users."
+            },
+            "description": "The IDs of the default users."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ForgeUserListType"
+          }
+        },
+        "description": "Defaults for a Forge collection of users custom field."
+      },
+      "IssueTypeDefaultValueForgeNumberFieldPayload": {
+        "required": [
+          "number",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "number",
+            "description": "The default floating-point number.",
+            "format": "double"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ForgeNumberType"
+          }
+        },
+        "description": "Default value for a Forge number custom field."
+      },
+      "IssueTypeDefaultValueForgeObjectFieldPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "object": {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeObjectFieldPayloadObjectProperty"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ForgeObjectType"
+          }
+        },
+        "description": "The default value for a Forge object custom field."
+      },
+      "IssueTypeDefaultValueForgeStringFieldPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The default text. The maximum length is 254 characters."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ForgeStringType"
+          }
+        },
+        "description": "The default text for a Forge string custom field."
+      },
+      "IssueTypeDefaultValueForgeUserFieldPayload": {
+        "required": [
+          "accountId",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "The ID of the default user."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ForgeUserType"
+          }
+        },
+        "description": "Defaults for a Forge user custom field."
+      },
+      "IssueTypeDefaultValueLabelsPayload": {
+        "required": [
+          "labels",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The default labels value."
+            },
+            "description": "The default labels value."
+          },
+          "type": {
+            "$ref": "#/components/schemas/LabelsType"
+          }
+        },
+        "description": "Default value for a labels custom field."
+      },
+      "IssueTypeDefaultValueLongTextPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The default text. Line breaks are preserved. The maximum length is the instance\u0027s text field character limit."
+          },
+          "type": {
+            "$ref": "#/components/schemas/LongtextType"
+          }
+        },
+        "description": "The default text for a plain text paragraph custom field."
+      },
+      "IssueTypeDefaultValueMultiUserPickerPayload": {
+        "required": [
+          "accountIds",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "accountIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The IDs of the default users."
+            },
+            "description": "The IDs of the default users."
+          },
+          "type": {
+            "$ref": "#/components/schemas/MultiUserSelectType"
+          }
+        },
+        "description": "The default value for a User Picker (multiple) custom field."
+      },
+      "IssueTypeDefaultValueMultipleGroupPickerPayload": {
+        "required": [
+          "groupIds",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "groupIds": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The IDs of the default groups."
+            },
+            "description": "The IDs of the default groups."
+          },
+          "type": {
+            "$ref": "#/components/schemas/GrouppickerMultipleType"
+          }
+        },
+        "description": "The default value for a multiple group picker custom field."
+      },
+      "IssueTypeDefaultValueMultipleOptionPayload": {
+        "required": [
+          "optionIds",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "optionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The list of IDs of the default options."
+            },
+            "description": "The list of IDs of the default options."
+          },
+          "type": {
+            "$ref": "#/components/schemas/OptionMultipleType"
+          }
+        },
+        "description": "The default value for a multi-select custom field."
+      },
+      "IssueTypeDefaultValueMultipleVersionPayload": {
+        "required": [
+          "type",
+          "versionIds"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/VersionMultipleType"
+          },
+          "versionIds": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The IDs of the default versions."
+            },
+            "description": "The IDs of the default versions."
+          }
+        },
+        "description": "The default value for a multiple version picker custom field."
+      },
+      "IssueTypeDefaultValuePayload": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueCascadingOptionPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueMultipleOptionPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueSingleOptionPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueSingleUserPickerPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueMultiUserPickerPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueSingleGroupPickerPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueMultipleGroupPickerPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueDatePickerPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueDateTimePickerPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueUrlPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueProjectPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueFloatPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueLabelsPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueTextFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueTextAreaPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueLongTextPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueReadOnlyPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueSingleVersionPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueMultipleVersionPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeStringFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeMultiStringFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeObjectFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeDateFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeDateTimeFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeGroupFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeMultiGroupFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeNumberFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeUserFieldPayload"
+          },
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueForgeMultiUserFieldPayload"
+          }
+        ],
+        "description": "The default value. The shape depends on the custom field\u0027s type.",
+        "nullable": true,
+        "x-client-original-discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "datepicker": "#/components/schemas/IssueTypeDefaultValueDatePickerPayload",
+            "datetimepicker": "#/components/schemas/IssueTypeDefaultValueDateTimePickerPayload",
+            "float": "#/components/schemas/IssueTypeDefaultValueFloatPayload",
+            "forge.date": "#/components/schemas/IssueTypeDefaultValueForgeDateFieldPayload",
+            "forge.datetime": "#/components/schemas/IssueTypeDefaultValueForgeDateTimeFieldPayload",
+            "forge.group": "#/components/schemas/IssueTypeDefaultValueForgeGroupFieldPayload",
+            "forge.group.list": "#/components/schemas/IssueTypeDefaultValueForgeMultiGroupFieldPayload",
+            "forge.number": "#/components/schemas/IssueTypeDefaultValueForgeNumberFieldPayload",
+            "forge.object": "#/components/schemas/IssueTypeDefaultValueForgeObjectFieldPayload",
+            "forge.string": "#/components/schemas/IssueTypeDefaultValueForgeStringFieldPayload",
+            "forge.string.list": "#/components/schemas/IssueTypeDefaultValueForgeMultiStringFieldPayload",
+            "forge.user": "#/components/schemas/IssueTypeDefaultValueForgeUserFieldPayload",
+            "forge.user.list": "#/components/schemas/IssueTypeDefaultValueForgeMultiUserFieldPayload",
+            "grouppicker.multiple": "#/components/schemas/IssueTypeDefaultValueMultipleGroupPickerPayload",
+            "grouppicker.single": "#/components/schemas/IssueTypeDefaultValueSingleGroupPickerPayload",
+            "labels": "#/components/schemas/IssueTypeDefaultValueLabelsPayload",
+            "longtext": "#/components/schemas/IssueTypeDefaultValueLongTextPayload",
+            "multi.user.select": "#/components/schemas/IssueTypeDefaultValueMultiUserPickerPayload",
+            "option.cascading": "#/components/schemas/IssueTypeDefaultValueCascadingOptionPayload",
+            "option.multiple": "#/components/schemas/IssueTypeDefaultValueMultipleOptionPayload",
+            "option.single": "#/components/schemas/IssueTypeDefaultValueSingleOptionPayload",
+            "project": "#/components/schemas/IssueTypeDefaultValueProjectPayload",
+            "readonly": "#/components/schemas/IssueTypeDefaultValueReadOnlyPayload",
+            "single.user.select": "#/components/schemas/IssueTypeDefaultValueSingleUserPickerPayload",
+            "textarea": "#/components/schemas/IssueTypeDefaultValueTextAreaPayload",
+            "textfield": "#/components/schemas/IssueTypeDefaultValueTextFieldPayload",
+            "url": "#/components/schemas/IssueTypeDefaultValueUrlPayload",
+            "version.multiple": "#/components/schemas/IssueTypeDefaultValueMultipleVersionPayload",
+            "version.single": "#/components/schemas/IssueTypeDefaultValueSingleVersionPayload"
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "option.cascading": "#/components/schemas/IssueTypeDefaultValueCascadingOptionPayload",
+            "option.multiple": "#/components/schemas/IssueTypeDefaultValueMultipleOptionPayload",
+            "option.single": "#/components/schemas/IssueTypeDefaultValueSingleOptionPayload",
+            "single.user.select": "#/components/schemas/IssueTypeDefaultValueSingleUserPickerPayload",
+            "multi.user.select": "#/components/schemas/IssueTypeDefaultValueMultiUserPickerPayload",
+            "grouppicker.single": "#/components/schemas/IssueTypeDefaultValueSingleGroupPickerPayload",
+            "grouppicker.multiple": "#/components/schemas/IssueTypeDefaultValueMultipleGroupPickerPayload",
+            "datepicker": "#/components/schemas/IssueTypeDefaultValueDatePickerPayload",
+            "datetimepicker": "#/components/schemas/IssueTypeDefaultValueDateTimePickerPayload",
+            "url": "#/components/schemas/IssueTypeDefaultValueUrlPayload",
+            "project": "#/components/schemas/IssueTypeDefaultValueProjectPayload",
+            "float": "#/components/schemas/IssueTypeDefaultValueFloatPayload",
+            "labels": "#/components/schemas/IssueTypeDefaultValueLabelsPayload",
+            "textfield": "#/components/schemas/IssueTypeDefaultValueTextFieldPayload",
+            "textarea": "#/components/schemas/IssueTypeDefaultValueTextAreaPayload",
+            "longtext": "#/components/schemas/IssueTypeDefaultValueLongTextPayload",
+            "readonly": "#/components/schemas/IssueTypeDefaultValueReadOnlyPayload",
+            "version.single": "#/components/schemas/IssueTypeDefaultValueSingleVersionPayload",
+            "version.multiple": "#/components/schemas/IssueTypeDefaultValueMultipleVersionPayload",
+            "forge.string": "#/components/schemas/IssueTypeDefaultValueForgeStringFieldPayload",
+            "forge.string.list": "#/components/schemas/IssueTypeDefaultValueForgeMultiStringFieldPayload",
+            "forge.object": "#/components/schemas/IssueTypeDefaultValueForgeObjectFieldPayload",
+            "forge.date": "#/components/schemas/IssueTypeDefaultValueForgeDateFieldPayload",
+            "forge.datetime": "#/components/schemas/IssueTypeDefaultValueForgeDateTimeFieldPayload",
+            "forge.group": "#/components/schemas/IssueTypeDefaultValueForgeGroupFieldPayload",
+            "forge.group.list": "#/components/schemas/IssueTypeDefaultValueForgeMultiGroupFieldPayload",
+            "forge.number": "#/components/schemas/IssueTypeDefaultValueForgeNumberFieldPayload",
+            "forge.user": "#/components/schemas/IssueTypeDefaultValueForgeUserFieldPayload",
+            "forge.user.list": "#/components/schemas/IssueTypeDefaultValueForgeMultiUserFieldPayload"
+          }
+        }
+      },
+      "IssueTypeDefaultValueProjectPayload": {
+        "required": [
+          "projectId",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "The ID of the default project."
+          },
+          "type": {
+            "$ref": "#/components/schemas/IssueTypeDefaultValueProjectPayloadType"
+          }
+        },
+        "description": "The default value for a project custom field."
+      },
+      "IssueTypeDefaultValueReadOnlyPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The default text. The maximum length is 255 characters."
+          },
+          "type": {
+            "$ref": "#/components/schemas/ReadonlyValueType"
+          }
+        },
+        "description": "The default text for a read only custom field."
+      },
+      "IssueTypeDefaultValueSingleGroupPickerPayload": {
+        "required": [
+          "groupId",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string",
+            "description": "The ID of the the default group."
+          },
+          "type": {
+            "$ref": "#/components/schemas/GrouppickerSingleType"
+          }
+        },
+        "description": "The default value for a group picker custom field."
+      },
+      "IssueTypeDefaultValueSingleOptionPayload": {
+        "required": [
+          "optionId",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "optionId": {
+            "type": "string",
+            "description": "The ID of the default option."
+          },
+          "type": {
+            "$ref": "#/components/schemas/OptionSingleType"
+          }
+        },
+        "description": "The default value for a single select custom field."
+      },
+      "IssueTypeDefaultValueSingleUserPickerPayload": {
+        "required": [
+          "accountId",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "The ID of the default user."
+          },
+          "type": {
+            "$ref": "#/components/schemas/SingleUserSelectType"
+          }
+        },
+        "description": "Defaults for a User Picker (single) custom field."
+      },
+      "IssueTypeDefaultValueSingleVersionPayload": {
+        "required": [
+          "type",
+          "versionId"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/VersionSingleType"
+          },
+          "versionId": {
+            "type": "string",
+            "description": "The ID of the default version."
+          }
+        },
+        "description": "The default value for a version picker custom field."
+      },
+      "IssueTypeDefaultValueTextAreaPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The default text. The maximum length is the instance\u0027s text field character limit."
+          },
+          "type": {
+            "$ref": "#/components/schemas/TextareaType"
+          }
+        },
+        "description": "The default text for a text area custom field."
+      },
+      "IssueTypeDefaultValueTextFieldPayload": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The default text. The maximum length is 254 characters."
+          },
+          "type": {
+            "$ref": "#/components/schemas/TextfieldType"
+          }
+        },
+        "description": "The default text for a text custom field."
       },
       "IssueTypeDefaultValueUpdate": {
         "type": "object",
@@ -75364,11 +76045,28 @@
             "$ref": "#/components/schemas/IssueTypeDefaultValueUpdateOperation"
           },
           "value": {
-            "$ref": "#/components/schemas/CustomFieldContextDefaultValue"
+            "$ref": "#/components/schemas/IssueTypeDefaultValueUpdateValue"
           }
         },
         "additionalProperties": false,
-        "description": "A default value update for one issue-type scope in a context."
+        "description": "A default value update for one issue-type scope in a context. The value is required for set. Null clears the base default; removeOverride allows null or an omitted value. Non-null versionOrder and userFilter are unsupported. Do not set contextId inside the value; use contextId on the enclosing context update."
+      },
+      "IssueTypeDefaultValueUrlPayload": {
+        "required": [
+          "type",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/UrlType"
+          },
+          "url": {
+            "type": "string",
+            "description": "The default URL."
+          }
+        },
+        "description": "The default value for a URL custom field."
       },
       "IssueTypeDetails": {
         "type": "object",
@@ -89218,10 +89916,6 @@
         ],
         "type": "object",
         "properties": {
-          "draft": {
-            "type": "boolean",
-            "description": "**Deprecated:** Whether the workflow is in the draft state. The \u0027draft\u0027 parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147)."
-          },
           "name": {
             "type": "string",
             "description": "The name of the workflow."
@@ -93872,6 +94566,24 @@
         },
         "description": "Details of the issue status after the transition.",
         "readOnly": true
+      },
+      "IssueTypeDefaultValueValue": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValuePayload"
+          }
+        ],
+        "description": "The default value, or null when unset. The shape depends on the custom field\u0027s type.",
+        "nullable": true
+      },
+      "IssueTypeDefaultValueUpdateValue": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/IssueTypeDefaultValuePayload"
+          }
+        ],
+        "description": "The default value. The shape depends on the custom field\u0027s type.",
+        "nullable": true
       },
       "IssueTypeDetailsScope": {
         "type": "object",
@@ -98991,6 +99703,10 @@
         "description": "Details of the fields associated with the issue transition screen. Use this information to populate \u0060fields\u0060 and \u0060update\u0060 in a transition request.",
         "readOnly": true
       },
+      "IssueTypeDefaultValueForgeObjectFieldPayloadObjectProperty": {
+        "type": "object",
+        "description": "The default JSON object."
+      },
       "IssueTypeIssueCreateMetadataFieldsProperty": {
         "type": "object",
         "additionalProperties": {
@@ -101632,6 +102348,454 @@
           ]
         }
       },
+      "OptionCascadingType": {
+        "enum": [
+          "option.cascading"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "OptionCascadingType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "option.cascading",
+              "name": "OptionCascading"
+            }
+          ]
+        }
+      },
+      "DatepickerType": {
+        "enum": [
+          "datepicker"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DatepickerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "datepicker",
+              "name": "Datepicker"
+            }
+          ]
+        }
+      },
+      "DatetimepickerType": {
+        "enum": [
+          "datetimepicker"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DatetimepickerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "datetimepicker",
+              "name": "Datetimepicker"
+            }
+          ]
+        }
+      },
+      "FloatValueType": {
+        "enum": [
+          "float"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "FloatValueType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "float",
+              "name": "FloatValue"
+            }
+          ]
+        }
+      },
+      "ForgeDateType": {
+        "enum": [
+          "forge.date"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeDateType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.date",
+              "name": "ForgeDate"
+            }
+          ]
+        }
+      },
+      "ForgeDatetimeType": {
+        "enum": [
+          "forge.datetime"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeDatetimeType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.datetime",
+              "name": "ForgeDatetime"
+            }
+          ]
+        }
+      },
+      "ForgeGroupType": {
+        "enum": [
+          "forge.group"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeGroupType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.group",
+              "name": "ForgeGroup"
+            }
+          ]
+        }
+      },
+      "ForgeGroupListType": {
+        "enum": [
+          "forge.group.list"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeGroupListType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.group.list",
+              "name": "ForgeGroupList"
+            }
+          ]
+        }
+      },
+      "ForgeStringListType": {
+        "enum": [
+          "forge.string.list"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeStringListType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.string.list",
+              "name": "ForgeStringList"
+            }
+          ]
+        }
+      },
+      "ForgeUserListType": {
+        "enum": [
+          "forge.user.list"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeUserListType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.user.list",
+              "name": "ForgeUserList"
+            }
+          ]
+        }
+      },
+      "ForgeNumberType": {
+        "enum": [
+          "forge.number"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeNumberType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.number",
+              "name": "ForgeNumber"
+            }
+          ]
+        }
+      },
+      "ForgeObjectType": {
+        "enum": [
+          "forge.object"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeObjectType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.object",
+              "name": "ForgeObject"
+            }
+          ]
+        }
+      },
+      "ForgeStringType": {
+        "enum": [
+          "forge.string"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeStringType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.string",
+              "name": "ForgeString"
+            }
+          ]
+        }
+      },
+      "ForgeUserType": {
+        "enum": [
+          "forge.user"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForgeUserType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forge.user",
+              "name": "ForgeUser"
+            }
+          ]
+        }
+      },
+      "LabelsType": {
+        "enum": [
+          "labels"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LabelsType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "labels",
+              "name": "Labels"
+            }
+          ]
+        }
+      },
+      "LongtextType": {
+        "enum": [
+          "longtext"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LongtextType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "longtext",
+              "name": "Longtext"
+            }
+          ]
+        }
+      },
+      "MultiUserSelectType": {
+        "enum": [
+          "multi.user.select"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "MultiUserSelectType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "multi.user.select",
+              "name": "MultiUserSelect"
+            }
+          ]
+        }
+      },
+      "GrouppickerMultipleType": {
+        "enum": [
+          "grouppicker.multiple"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GrouppickerMultipleType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "grouppicker.multiple",
+              "name": "GrouppickerMultiple"
+            }
+          ]
+        }
+      },
+      "OptionMultipleType": {
+        "enum": [
+          "option.multiple"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "OptionMultipleType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "option.multiple",
+              "name": "OptionMultiple"
+            }
+          ]
+        }
+      },
+      "VersionMultipleType": {
+        "enum": [
+          "version.multiple"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VersionMultipleType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "version.multiple",
+              "name": "VersionMultiple"
+            }
+          ]
+        }
+      },
+      "IssueTypeDefaultValueProjectPayloadType": {
+        "enum": [
+          "project"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "IssueTypeDefaultValueProjectPayloadType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "project",
+              "name": "Project"
+            }
+          ]
+        }
+      },
+      "ReadonlyValueType": {
+        "enum": [
+          "readonly"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ReadonlyValueType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "readonly",
+              "name": "ReadonlyValue"
+            }
+          ]
+        }
+      },
+      "GrouppickerSingleType": {
+        "enum": [
+          "grouppicker.single"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GrouppickerSingleType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "grouppicker.single",
+              "name": "GrouppickerSingle"
+            }
+          ]
+        }
+      },
+      "OptionSingleType": {
+        "enum": [
+          "option.single"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "OptionSingleType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "option.single",
+              "name": "OptionSingle"
+            }
+          ]
+        }
+      },
+      "SingleUserSelectType": {
+        "enum": [
+          "single.user.select"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "SingleUserSelectType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "single.user.select",
+              "name": "SingleUserSelect"
+            }
+          ]
+        }
+      },
+      "VersionSingleType": {
+        "enum": [
+          "version.single"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VersionSingleType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "version.single",
+              "name": "VersionSingle"
+            }
+          ]
+        }
+      },
+      "TextareaType": {
+        "enum": [
+          "textarea"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "TextareaType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "textarea",
+              "name": "Textarea"
+            }
+          ]
+        }
+      },
+      "TextfieldType": {
+        "enum": [
+          "textfield"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "TextfieldType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "textfield",
+              "name": "Textfield"
+            }
+          ]
+        }
+      },
       "IssueTypeDefaultValueUpdateOperation": {
         "enum": [
           "set",
@@ -101651,6 +102815,22 @@
             {
               "value": "removeOverride",
               "name": "RemoveOverride"
+            }
+          ]
+        }
+      },
+      "UrlType": {
+        "enum": [
+          "url"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UrlType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "url",
+              "name": "Url"
             }
           ]
         }
@@ -113882,6 +115062,10 @@
       },
       "description": "Details of the fields associated with the issue transition screen. Use this information to populate \u0060fields\u0060 and \u0060update\u0060 in a transition request.",
       "readOnly": true
+    },
+    "IssueTypeDefaultValueForgeObjectFieldPayloadObject": {
+      "type": "object",
+      "description": "The default JSON object."
     },
     "IssueTypeIssueCreateMetadataFields": {
       "type": "object",

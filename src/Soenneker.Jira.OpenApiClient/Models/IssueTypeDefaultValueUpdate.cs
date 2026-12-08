@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Jira.OpenApiClient.Models
 {
     /// <summary>
-    /// A default value update for one issue-type scope in a context.
+    /// A default value update for one issue-type scope in a context. The value is required for set. Null clears the base default; removeOverride allows null or an omitted value. Non-null versionOrder and userFilter are unsupported. Do not set contextId inside the value; use contextId on the enclosing context update.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class IssueTypeDefaultValueUpdate : IParsable
@@ -44,15 +44,15 @@ namespace Soenneker.Jira.OpenApiClient.Models
         /// <summary>The write operation. Defaults to set when omitted or null.</summary>
         public global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValueUpdateOperation? Operation { get => _explicitNullValueOperation; set { _explicitNullValueOperation = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operation"); else _explicitNullProperties?.Remove("operation"); } }
         private global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValueUpdateOperation? _explicitNullValueOperation = default!;
-        /// <summary>The value property</summary>
+        /// <summary>The default value. The shape depends on the custom field&apos;s type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue? _explicitNullValueValue = default!;
+        public global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload? _explicitNullValueValue = default!;
 #nullable restore
 #else
-        public global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue _explicitNullValueValue = default!;
+        public global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload _explicitNullValueValue = default!;
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -75,7 +75,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
                 { "isAnyIssueType", n => { IsAnyIssueType = n.GetBoolValue(); } },
                 { "issueTypeId", n => { IssueTypeId = n.GetStringValue(); } },
                 { "operation", n => { Operation = n.GetEnumValue<global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValueUpdateOperation>(); } },
-                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue>(global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue.CreateFromDiscriminatorValue); } },
+                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload>(global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -88,7 +88,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
             writer.WriteBoolValue("isAnyIssueType", IsAnyIssueType);
             writer.WriteStringValue("issueTypeId", IssueTypeId);
             writer.WriteEnumValue<global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValueUpdateOperation>("operation", Operation);
-            writer.WriteObjectValue<global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue>("value", Value);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload>("value", Value);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

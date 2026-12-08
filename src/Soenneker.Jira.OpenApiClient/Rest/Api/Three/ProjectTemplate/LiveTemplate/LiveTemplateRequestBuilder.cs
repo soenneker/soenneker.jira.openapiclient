@@ -85,7 +85,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.ProjectTemplate.LiveTempla
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LiveTemplateRequestBuilderGetQueryParameters 
         {
-            /// <summary>optional - The \{@link String\} containing the project key linked to the custom template to retrieve</summary>
+            /// <summary>optional - The project key linked to the custom template to retrieve</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("projectId")]
@@ -95,7 +95,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.ProjectTemplate.LiveTempla
             [QueryParameter("projectId")]
             public string ProjectId { get; set; }
 #endif
-            /// <summary>optional - The \{@link String\} containing the key of the custom template to retrieve</summary>
+            /// <summary>optional - The key of the custom template to retrieve</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("templateKey")]

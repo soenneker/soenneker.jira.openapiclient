@@ -39,15 +39,15 @@ namespace Soenneker.Jira.OpenApiClient.Models
         public string IssueTypeId { get => _explicitNullValueIssueTypeId; set { _explicitNullValueIssueTypeId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issueTypeId"); else _explicitNullProperties?.Remove("issueTypeId"); } }
         private string _explicitNullValueIssueTypeId = default!;
 #endif
-        /// <summary>The value property</summary>
+        /// <summary>The default value, or null when unset. The shape depends on the custom field&apos;s type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue? _explicitNullValueValue = default!;
+        public global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload? _explicitNullValueValue = default!;
 #nullable restore
 #else
-        public global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue _explicitNullValueValue = default!;
+        public global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload _explicitNullValueValue = default!;
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -69,7 +69,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
             {
                 { "isAnyIssueType", n => { IsAnyIssueType = n.GetBoolValue(); } },
                 { "issueTypeId", n => { IssueTypeId = n.GetStringValue(); } },
-                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue>(global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue.CreateFromDiscriminatorValue); } },
+                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload>(global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -81,7 +81,7 @@ namespace Soenneker.Jira.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("isAnyIssueType", IsAnyIssueType);
             writer.WriteStringValue("issueTypeId", IssueTypeId);
-            writer.WriteObjectValue<global::Soenneker.Jira.OpenApiClient.Models.CustomFieldContextDefaultValue>("value", Value);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.Jira.OpenApiClient.Models.IssueTypeDefaultValuePayload>("value", Value);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

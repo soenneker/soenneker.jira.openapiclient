@@ -84,7 +84,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.ProjectTemplate.RemoveTemp
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RemoveTemplateRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>The \{@link String\} containing the key of the custom template to remove</summary>
+            /// <summary>The key of the custom template to remove</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("templateKey")]
