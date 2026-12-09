@@ -34,7 +34,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflow.History.List
         {
         }
         /// <summary>
-        /// Returns a list of workflow history entries for a specified workflow id.**Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.**[Permissions](#permissions) required:** *  *Administer Jira* global permission to access all, including project-scoped, workflows *  At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows
+        /// Returns a list of workflow history entries for a specified workflow id.**Note:** Stored workflow data expires after 365 days.**[Permissions](#permissions) required:** *  *Administer Jira* global permission to access all, including project-scoped, workflows *  At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryListResponseDto"/></returns>
         /// <param name="body">A request to read all the workflow history entries for a specific workflow.</param>
@@ -54,7 +54,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflow.History.List
             return await RequestAdapter.SendAsync<global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryListResponseDto>(requestInfo, global::Soenneker.Jira.OpenApiClient.Models.WorkflowHistoryListResponseDto.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of workflow history entries for a specified workflow id.**Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.**[Permissions](#permissions) required:** *  *Administer Jira* global permission to access all, including project-scoped, workflows *  At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows
+        /// Returns a list of workflow history entries for a specified workflow id.**Note:** Stored workflow data expires after 365 days.**[Permissions](#permissions) required:** *  *Administer Jira* global permission to access all, including project-scoped, workflows *  At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">A request to read all the workflow history entries for a specific workflow.</param>
@@ -85,7 +85,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflow.History.List
             return new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflow.History.List.ListRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of workflow history entries for a specified workflow id.**Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.**[Permissions](#permissions) required:** *  *Administer Jira* global permission to access all, including project-scoped, workflows *  At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows
+        /// Returns a list of workflow history entries for a specified workflow id.**Note:** Stored workflow data expires after 365 days.**[Permissions](#permissions) required:** *  *Administer Jira* global permission to access all, including project-scoped, workflows *  At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ListRequestBuilderPostQueryParameters 
