@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Jira.OpenApiClient.Rest.Api.Three.Agents.Bulk;
+using Soenneker.Jira.OpenApiClient.Rest.Api.Three.Agents.Sessions;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Agents
         public global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Agents.Bulk.BulkRequestBuilder Bulk
         {
             get => new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Agents.Bulk.BulkRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sessions property</summary>
+        public global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Agents.Sessions.SessionsRequestBuilder Sessions
+        {
+            get => new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Agents.Sessions.SessionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Agents.AgentsRequestBuilder"/> and sets the default values.

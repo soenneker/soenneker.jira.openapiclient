@@ -43,10 +43,6 @@ namespace Soenneker.Jira.OpenApiClient.Models
         #pragma warning disable CS1591
         ComAtlassianServicedeskColonSimplifiedItServiceManagementBasic,
         #pragma warning restore CS1591
-        [EnumMember(Value = "com.atlassian.servicedesk:simplified-it-service-management-operations")]
-        #pragma warning disable CS1591
-        ComAtlassianServicedeskColonSimplifiedItServiceManagementOperations,
-        #pragma warning restore CS1591
         [EnumMember(Value = "com.atlassian.servicedesk:simplified-internal-service-desk")]
         #pragma warning disable CS1591
         ComAtlassianServicedeskColonSimplifiedInternalServiceDesk,

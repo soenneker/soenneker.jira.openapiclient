@@ -11,7 +11,7 @@
       "name": "Apache 2.0",
       "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "1001.0.0-SNAPSHOT-e82c897d1065a0bb38977931bb0b8397a55cf28f"
+    "version": "1001.0.0-SNAPSHOT-3a6bfb9ad46b0eafc8a6203b2f1951b8dc56e9f1"
   },
   "servers": [
     {
@@ -258,6 +258,94 @@
             "scheme": "OAuth2",
             "scopes": [
               "write:issue:jira",
+              "read:issue:jira"
+            ],
+            "state": "Beta"
+          }
+        ],
+        "x-experimental": true,
+        "x-atlassian-connect-scope": "INACCESSIBLE"
+      }
+    },
+    "/rest/api/3/agents/sessions/search": {
+      "post": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Search agent sessions on work items",
+        "description": "Lists public summaries of the supported agent sessions on between 1 and 20 work items. Each work item is authorized and paged independently: pass a work item\u0027s nextCursor as its cursor to read its next page. A page can be empty and still return a nextCursor. A work item that is missing or not visible returns JIRA\\_WORK\\_ITEM\\_NOT\\_VISIBLE without affecting the other work items. Summaries contain no conversation content.\n\n**[Permissions](#permissions) required:** for each work item,\n\n *  Browse [project permission](https://support.atlassian.com/jira-cloud-administration/docs/manage-project-permissions/) in the project that contains the work item.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the work item.",
+        "operationId": "SearchAgentSessions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentSessionSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Returned if the request is valid, including when some work items return an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSessionSearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Returned if the batch is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Returned if authentication credentials are incorrect or missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Returned if agent sessions are temporarily unavailable."
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          },
+          {
+            "OAuth2": [
+              "read:jira-work"
+            ]
+          }
+        ],
+        "x-atlassian-data-security-policy": [
+          {
+            "app-access-rule-exempt": false
+          }
+        ],
+        "x-atlassian-oauth2-scopes": [
+          {
+            "scheme": "OAuth2",
+            "scopes": [
+              "read:jira-work"
+            ],
+            "state": "Current"
+          },
+          {
+            "scheme": "OAuth2",
+            "scopes": [
               "read:issue:jira"
             ],
             "state": "Beta"
@@ -66470,6 +66558,151 @@
         },
         "additionalProperties": false
       },
+      "AgentSessionSearchRequest": {
+        "type": "object",
+        "properties": {
+          "workItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSessionSearchWorkItem"
+            },
+            "description": "Between 1 and 20 work item references. The limit applies to submitted entries, before keys and IDs that identify the same work item are combined."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Work items whose agent sessions to list, each paged independently."
+      },
+      "AgentSessionSearchResponse": {
+        "type": "object",
+        "properties": {
+          "workItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSessionSearchWorkItemResult"
+            },
+            "description": "One group per visible work item, in request order, or one error per reference that failed."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Agent session summaries grouped by requested work item."
+      },
+      "AgentSessionSearchWorkItem": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "description": "The nextCursor returned for this work item by a previous call.",
+            "nullable": true
+          },
+          "issueIdOrKey": {
+            "type": "string",
+            "description": "Work item key or numeric ID.",
+            "example": "PROJ-123"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum associations to read for this work item, from 1 to 25. Defaults to 20.",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One work item reference with optional paging."
+      },
+      "AgentSessionSearchWorkItemError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/AgentSessionSearchWorkItemErrorCode"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A per-work-item error inside an HTTP 200 response.",
+        "nullable": true
+      },
+      "AgentSessionSearchWorkItemResult": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/AgentSessionSearchWorkItemError"
+          },
+          "issueIdOrKey": {
+            "type": "string",
+            "description": "The first spelling submitted for this work item.",
+            "example": "PROJ-123"
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Pass as this work item\u0027s cursor to read its next page. Absent on the final page.",
+            "nullable": true
+          },
+          "sessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSessionSummary"
+            },
+            "description": "Summaries on this page. Absent when error is set; empty when this page holds no supported sessions.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A page of session summaries, or an error, for one work item."
+      },
+      "AgentSessionSummary": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Rovo agent ID.",
+            "nullable": true
+          },
+          "agentName": {
+            "type": "string",
+            "description": "Agent display name.",
+            "nullable": true
+          },
+          "canStop": {
+            "type": "boolean",
+            "description": "Advisory: the caller started this session and it is still running. Stopping reauthorizes when it runs."
+          },
+          "conversationId": {
+            "type": "string",
+            "description": "Canonical conversation ID, accepted by the session detail operation.",
+            "format": "uuid"
+          },
+          "lastStateChangeAt": {
+            "type": "string",
+            "description": "When the session state last changed, in ISO-8601 format.",
+            "nullable": true
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "When the session started, in ISO-8601 format.",
+            "nullable": true
+          },
+          "startedByAccountId": {
+            "type": "string",
+            "description": "Account ID of the user who started the session.",
+            "nullable": true
+          },
+          "startedByYou": {
+            "type": "boolean",
+            "description": "True only when the caller started this session."
+          },
+          "state": {
+            "type": "string",
+            "description": "Current session state, for example WORKING or INPUT\\_REQUIRED.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Public summary of one agent session on a work item. Contains no conversation content.",
+        "nullable": true
+      },
       "AnnouncementBannerConfiguration": {
         "type": "object",
         "properties": {
@@ -100201,6 +100434,33 @@
         "type": "string",
         "description": "The planning style for the Atlassian team. This must be \u0022Scrum\u0022 or \u0022Kanban\u0022."
       },
+      "AgentSessionSearchWorkItemErrorCode": {
+        "enum": [
+          "JIRA_WORK_ITEM_NOT_VISIBLE",
+          "INVALID_PAGING_OPTIONS",
+          "AGENT_SESSIONS_UNAVAILABLE"
+        ],
+        "type": "string",
+        "description": "JIRA\\_WORK\\_ITEM\\_NOT\\_VISIBLE: missing or not visible to the caller. INVALID\\_PAGING\\_OPTIONS: references to the same work item supplied different limits or cursors, or the cursor does not belong to this work item. AGENT\\_SESSIONS\\_UNAVAILABLE: sessions could not be read; retry later.",
+        "x-ms-enum": {
+          "name": "AgentSessionSearchWorkItemErrorCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "JIRA_WORK_ITEM_NOT_VISIBLE",
+              "name": "JiraWorkItemNotVisible"
+            },
+            {
+              "value": "INVALID_PAGING_OPTIONS",
+              "name": "InvalidPagingOptions"
+            },
+            {
+              "value": "AGENT_SESSIONS_UNAVAILABLE",
+              "name": "AgentSessionsUnavailable"
+            }
+          ]
+        }
+      },
       "AnnouncementBannerConfigurationVisibility": {
         "enum": [
           "public",
@@ -101075,7 +101335,6 @@
           "com.pyxis.greenhopper.jira:gh-cross-team-planning-template",
           "com.atlassian.servicedesk:simplified-it-service-management",
           "com.atlassian.servicedesk:simplified-it-service-management-basic",
-          "com.atlassian.servicedesk:simplified-it-service-management-operations",
           "com.atlassian.servicedesk:simplified-internal-service-desk",
           "com.atlassian.servicedesk:simplified-external-service-desk",
           "com.atlassian.servicedesk:simplified-hr-service-desk",
@@ -101150,10 +101409,6 @@
             {
               "value": "com.atlassian.servicedesk:simplified-it-service-management-basic",
               "name": "ComAtlassianServicedeskColonSimplifiedItServiceManagementBasic"
-            },
-            {
-              "value": "com.atlassian.servicedesk:simplified-it-service-management-operations",
-              "name": "ComAtlassianServicedeskColonSimplifiedItServiceManagementOperations"
             },
             {
               "value": "com.atlassian.servicedesk:simplified-internal-service-desk",
@@ -111691,6 +111946,7 @@
               "read:custom-field-contextual-configuration:jira": "Read custom field contextual configurations.",
               "read:dashboard.property:jira": "View dashboard properties.",
               "read:dashboard:jira": "View dashboards.",
+              "read:development:jira": "View development information.",
               "read:email-address:jira": "View email addresses of all users regardless of the user\u0027s profile visibility settings.",
               "read:field-configuration-scheme:jira": "View field configuration schemes.",
               "read:field-configuration:jira": "Read field configurations.",
@@ -111835,7 +112091,7 @@
   "tags": [
     {
       "name": "Agents",
-      "description": "Use the APIs to invoke agents in bulk for multiple issues. Bulk invocation responses report session-start outcomes; the agent\u0027s work continues asynchronously."
+      "description": "Use the APIs to invoke agents in bulk for multiple issues, and to list the agent sessions on issues. Bulk invocation responses report session-start outcomes; the agent\u0027s work continues asynchronously."
     },
     {
       "name": "Announcement banner",
