@@ -34,11 +34,12 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows.DefaultEditor
         {
         }
         /// <summary>
-        /// Get the user&apos;s default workflow editor. This can be either the new editor or the legacy editor.
+        /// Get the user&apos;s default workflow editor. The legacy workflow editor has been removed, so this always returns `NEW`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Jira.OpenApiClient.Models.DefaultWorkflowEditorResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Jira.OpenApiClient.Models.DefaultWorkflowEditorResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -52,10 +53,11 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows.DefaultEditor
             return await RequestAdapter.SendAsync<global::Soenneker.Jira.OpenApiClient.Models.DefaultWorkflowEditorResponse>(requestInfo, global::Soenneker.Jira.OpenApiClient.Models.DefaultWorkflowEditorResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the user&apos;s default workflow editor. This can be either the new editor or the legacy editor.
+        /// Get the user&apos;s default workflow editor. The legacy workflow editor has been removed, so this always returns `NEW`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -75,6 +77,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows.DefaultEditor
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows.DefaultEditor.DefaultEditorRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows.DefaultEditor.DefaultEditorRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows.DefaultEditor.DefaultEditorRequestBuilder(rawUrl, RequestAdapter);

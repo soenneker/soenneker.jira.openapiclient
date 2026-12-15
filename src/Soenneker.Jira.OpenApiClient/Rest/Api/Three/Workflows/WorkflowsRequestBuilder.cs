@@ -40,6 +40,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows
             get => new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows.Create.CreateRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The defaultEditor property</summary>
+        [Obsolete("")]
         public global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows.DefaultEditor.DefaultEditorRequestBuilder DefaultEditor
         {
             get => new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Workflows.DefaultEditor.DefaultEditorRequestBuilder(PathParameters, RequestAdapter);
