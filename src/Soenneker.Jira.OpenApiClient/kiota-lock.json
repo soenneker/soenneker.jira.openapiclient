@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "110B55C35F9AAD79E1C92546D4555D328768C6728A14029CE03E813EEB8C76545777BDB831A4551FB86E0A316EE0567E8CA4F37FFF1B3FC18F01A7A03F3A85A1",
+  "descriptionHash": "52BBC5D8C182D31DC6697271DA33A54D9316A230B0C8CA401780A72B1A73AC2E36D7584B306794258B9FC4D89A9888706509B3E0DB948B09267BE33B6A0B784E",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "JiraOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Jira.OpenApiClient",
