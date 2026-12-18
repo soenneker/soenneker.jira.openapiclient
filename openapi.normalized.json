@@ -31277,7 +31277,7 @@
     },
     "termsOfService": "https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/",
     "title": "The Jira Cloud platform REST API",
-    "version": "1001.0.0-SNAPSHOT-146409fad2637b7238347a67e4e88f51b96fc234"
+    "version": "1001.0.0-SNAPSHOT-aebacedd6b5678d08dddba39aac08a187f629b5c"
   },
   "openapi": "3.0.1",
   "paths": {
