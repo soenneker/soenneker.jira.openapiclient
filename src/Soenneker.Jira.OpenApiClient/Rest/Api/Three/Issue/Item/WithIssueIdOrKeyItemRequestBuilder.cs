@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Jira.OpenApiClient.Models;
+using Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Agents;
 using Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee;
 using Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Attachments;
 using Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Changelog;
@@ -29,6 +30,11 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithIssueIdOrKeyItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The agents property</summary>
+        public global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Agents.AgentsRequestBuilder Agents
+        {
+            get => new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Agents.AgentsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The assignee property</summary>
         public global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee.AssigneeRequestBuilder Assignee
         {

@@ -16,6 +16,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Auditing
     public partial class AuditingRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The record property</summary>
+        [Obsolete("")]
         public global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Auditing.Record.RecordRequestBuilder Record
         {
             get => new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Auditing.Record.RecordRequestBuilder(PathParameters, RequestAdapter);

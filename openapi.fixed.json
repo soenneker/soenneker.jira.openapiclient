@@ -11,7 +11,7 @@
       "name": "Apache 2.0",
       "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "1001.0.0-SNAPSHOT-aebacedd6b5678d08dddba39aac08a187f629b5c"
+    "version": "1001.0.0-SNAPSHOT-b645a4b125af27868e93be51f0205cb9f3c1026d"
   },
   "servers": [
     {
@@ -2154,7 +2154,7 @@
           "Audit records"
         ],
         "summary": "Get audit records",
-        "description": "Returns a list of audit records. The list can be filtered to include items:\n\n *  where each item in \u0060filter\u0060 has at least one match in any of these fields:\n    \n     *  \u0060summary\u0060\n     *  \u0060category\u0060\n     *  \u0060eventSource\u0060\n     *  \u0060objectItem.name\u0060 If the object is a user, account ID is available to filter.\n     *  \u0060objectItem.parentName\u0060\n     *  \u0060objectItem.typeName\u0060\n     *  \u0060changedValues.changedFrom\u0060\n     *  \u0060changedValues.changedTo\u0060\n     *  \u0060remoteAddress\u0060\n    \n    For example, if \u0060filter\u0060 contains *man ed*, an audit record containing \u0060summary\u0022: \u0022User added to group\u0022\u0060 and \u0060\u0022category\u0022: \u0022group management\u0022\u0060 is returned.\n *  created on or after a date and time.\n *  created or or before a date and time.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+        "description": "**Deprecated:** The Jira Audit Records API is deprecated. Use the [Workspace Events API](https://developer.atlassian.com/cloud/admin/audit-log/rest/intro/) for new integrations and migrate existing integrations to it. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3711) for details. Deprecation does not mean immediate removal; no removal date has been announced.\n\nReturns a list of audit records. The list can be filtered to include items:\n\n *  where each item in \u0060filter\u0060 has at least one match in any of these fields:\n    \n     *  \u0060summary\u0060\n     *  \u0060category\u0060\n     *  \u0060eventSource\u0060\n     *  \u0060objectItem.name\u0060 If the object is a user, account ID is available to filter.\n     *  \u0060objectItem.parentName\u0060\n     *  \u0060objectItem.typeName\u0060\n     *  \u0060changedValues.changedFrom\u0060\n     *  \u0060changedValues.changedTo\u0060\n     *  \u0060remoteAddress\u0060\n    \n    For example, if \u0060filter\u0060 contains *man ed*, an audit record containing \u0060summary\u0022: \u0022User added to group\u0022\u0060 and \u0060\u0022category\u0022: \u0022group management\u0022\u0060 is returned.\n *  created on or after a date and time.\n *  created or or before a date and time.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
         "operationId": "GetAuditRecords",
         "parameters": [
           {
@@ -2235,6 +2235,7 @@
             }
           }
         },
+        "deprecated": true,
         "security": [
           {
             "basicAuth": []
@@ -22232,6 +22233,138 @@
         "x-atlassian-connect-scope": "WRITE"
       }
     },
+    "/rest/api/3/issue/{issueIdOrKey}/agents/sessions/{conversationId}/repositories": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Get agent session repositories",
+        "description": "Returns verified repository choices or selection validation for the current repository question on one agent session. Use the conversation ID returned when the session was started or listed. Every read checks access to the work item, that the session is associated with this work item, that the agent is supported, that you started it, and that a supported repository action is currently pending.\n\n**[Permissions](#permissions) required:**\n\n *  Browse [project permission](https://support.atlassian.com/jira-cloud-administration/docs/manage-project-permissions/) in the project that contains the work item.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the work item.\n *  You started the agent session.\n\nWith no query parameters, Jira resolves verified repositories suggested by the current action and preserves their order. It does not enumerate the site catalog. Pass \u0060repositorySearch\u0060 to find connected repositories by name among those the question accepts and that you can currently read. Before answering, pass the chosen stable ID as \u0060selectedRepositoryId\u0060 together with its canonical name as \u0060repositorySearch\u0060.",
+        "operationId": "GetRepositories",
+        "parameters": [
+          {
+            "name": "issueIdOrKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "repositorySearch",
+            "in": "query",
+            "description": "a repository name, such as \u0060octo-org/payments-api\u0060, to find among the connected repositories you can read. At most 200 characters.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "selectedRepositoryId",
+            "in": "query",
+            "description": "the stable ID of a repository returned by a search, to validate before answering. Requires \u0060repositorySearch\u0060 with the selected repository\u0027s name as a lookup hint.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned if the request is successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSessionRepositories"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Returned if the conversation ID is not a UUID, or a repository parameter is blank, malformed or combined incorrectly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Returned if authentication credentials are incorrect or missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Returned if you did not start the session or no longer have agent or conversation access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Returned if the work item is missing or not visible, the session is not active on this work item, or repository replies are disabled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCollection"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Returned if agent sessions are temporarily unavailable."
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          },
+          {
+            "OAuth2": [
+              "read:jira-work"
+            ]
+          }
+        ],
+        "x-atlassian-data-security-policy": [
+          {
+            "app-access-rule-exempt": false
+          }
+        ],
+        "x-atlassian-oauth2-scopes": [
+          {
+            "scheme": "OAuth2",
+            "scopes": [
+              "read:jira-work"
+            ],
+            "state": "Current"
+          },
+          {
+            "scheme": "OAuth2",
+            "scopes": [
+              "read:issue:jira"
+            ],
+            "state": "Beta"
+          }
+        ],
+        "x-experimental": true,
+        "x-atlassian-connect-scope": "READ"
+      }
+    },
     "/rest/api/3/issue/{issueIdOrKey}/assignee": {
       "put": {
         "tags": [
@@ -26461,7 +26594,7 @@
           "Issue links"
         ],
         "summary": "Create issue link",
-        "description": "Creates a link between two issues. Use this operation to indicate a relationship between two issues and optionally add a comment to the from (outward) issue. To use this resource the site must have [Issue Linking](https://confluence.atlassian.com/x/yoXKM) enabled.\n\nThis resource returns nothing on the creation of an issue link. To obtain the ID of the issue link, use \u0060https://your-domain.atlassian.net/rest/api/3/issue/[linked issue key]?fields=issuelinks\u0060.\n\nIf the link request duplicates a link, the response indicates that the issue link was created. If the request included a comment, the comment is added.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse project* [project permission](https://confluence.atlassian.com/x/yodKLg) for all the projects containing the issues to be linked,\n *  *Link issues* [project permission](https://confluence.atlassian.com/x/yodKLg) on the project containing the from (outward) issue,\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.\n *  If the comment has visibility restrictions, belongs to the group or has the role visibility is restricted to.",
+        "description": "Creates a link between two issues. Use this operation to indicate a relationship between two issues and optionally add a comment to the issue identified by \u0060inwardIssue\u0060. To use this resource the site must have [Issue Linking](https://confluence.atlassian.com/x/yoXKM) enabled.\n\nThis resource returns nothing on the creation of an issue link. To obtain the ID of the issue link, use \u0060https://your-domain.atlassian.net/rest/api/3/issue/[linked issue key]?fields=issuelinks\u0060.\n\nIf the link request duplicates a link, the response indicates that the issue link was created. If the request included a comment, the comment is added.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse project* [project permission](https://confluence.atlassian.com/x/yodKLg) for all the projects containing the issues to be linked,\n *  *Link issues* [project permission](https://confluence.atlassian.com/x/yodKLg) on the project containing the from (outward) issue,\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.\n *  If the comment has visibility restrictions, belongs to the group or has the role visibility is restricted to.",
         "operationId": "LinkIssues",
         "requestBody": {
           "description": "The issue link request.",
@@ -34896,7 +35029,6 @@
             "app-access-rule-exempt": true
           }
         ],
-        "x-experimental": true,
         "x-atlassian-connect-scope": "INACCESSIBLE"
       }
     },
@@ -35226,7 +35358,6 @@
             "app-access-rule-exempt": true
           }
         ],
-        "x-experimental": true,
         "x-atlassian-connect-scope": "INACCESSIBLE"
       },
       "delete": {
@@ -35328,7 +35459,6 @@
             "app-access-rule-exempt": true
           }
         ],
-        "x-experimental": true,
         "x-atlassian-connect-scope": "INACCESSIBLE"
       }
     },
@@ -66558,6 +66688,250 @@
           }
         },
         "additionalProperties": false
+      },
+      "AgentSessionModelOption": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AgentSessionModelSelection": {
+        "type": "object",
+        "properties": {
+          "defaultModelId": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSessionModelOption"
+            }
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AgentSessionPendingInteraction": {
+        "type": "object",
+        "properties": {
+          "actionName": {
+            "type": "string"
+          },
+          "canSkip": {
+            "type": "boolean"
+          },
+          "invocationId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "modelSelection": {
+            "$ref": "#/components/schemas/AgentSessionModelSelection"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSessionPendingQuestion"
+            }
+          },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSessionRepositoryChoice"
+            },
+            "description": "Verified repository choices. Empty means none were supplied by a verified repository lookup; it does not describe which repositories are connected."
+          },
+          "supportedInMcp": {
+            "type": "boolean",
+            "description": "Whether this known input has an available native response transport. This is not write authorization."
+          },
+          "supportedRepositoryHosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "surfaceId": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/AgentSessionPendingInteractionType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A current outstanding question. Identifiers come from the runtime; a write must recheck them before answering."
+      },
+      "AgentSessionPendingQuestion": {
+        "type": "object",
+        "properties": {
+          "allowFreeText": {
+            "type": "boolean"
+          },
+          "allowMultiple": {
+            "type": "boolean",
+            "description": "Whether the input declares multiple selection. Absent for native questions without a declared restriction; false for the single-choice A2UI component.",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "description": "Native ask\\_question: zero-based question position encoded as a string. A2UI: the runtime\u0027s question ID."
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSessionQuestionOption"
+            }
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AgentSessionQuestionOption": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "Native ask\\_question: zero-based option position encoded as a string. A2UI: the runtime\u0027s option ID."
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AgentSessionRepositories": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "$ref": "#/components/schemas/AgentSessionRepositoriesAgent"
+          },
+          "conversationId": {
+            "type": "string",
+            "description": "Canonical conversation ID.",
+            "format": "uuid"
+          },
+          "conversationSnapshot": {
+            "$ref": "#/components/schemas/AgentSessionRepositoriesConversationSnapshot"
+          },
+          "issueId": {
+            "type": "string",
+            "description": "Numeric work item ID.",
+            "example": "10001"
+          },
+          "issueKey": {
+            "type": "string",
+            "description": "Work item key.",
+            "example": "PROJ-123"
+          },
+          "pendingInteraction": {
+            "$ref": "#/components/schemas/AgentSessionPendingInteraction"
+          },
+          "repositorySearch": {
+            "$ref": "#/components/schemas/AgentSessionRepositorySearch"
+          },
+          "repositorySelection": {
+            "$ref": "#/components/schemas/AgentSessionRepositorySelection"
+          },
+          "state": {
+            "type": "string",
+            "description": "Current conversation state, for example INPUT\\_REQUIRED.",
+            "nullable": true
+          },
+          "stateSource": {
+            "$ref": "#/components/schemas/AgentSessionRepositoriesStateSource"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Verified repository choices or selection validation for one current repository action on an agent session. Does not return conversation history or the latest reply."
+      },
+      "AgentSessionRepositoriesAgent": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Rovo agent ID."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent running the session."
+      },
+      "AgentSessionRepositoryChoice": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The canonical repository. Present only when ACCEPTED.",
+        "nullable": true
+      },
+      "AgentSessionRepositorySearch": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/AgentSessionRepositorySearchStatus"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Outcome of a repository suggestions or name-search lookup on the dedicated repositories resource. Verified matches are returned in pendingInteraction.repositories. A search never selects a repository.",
+        "nullable": true
+      },
+      "AgentSessionRepositorySelection": {
+        "type": "object",
+        "properties": {
+          "invocationId": {
+            "type": "string",
+            "description": "Runtime invocation ID of the validated question.",
+            "nullable": true
+          },
+          "messageId": {
+            "type": "string",
+            "description": "Runtime message ID of the validated question.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "repository": {
+            "$ref": "#/components/schemas/AgentSessionRepositoryChoice"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AgentSessionRepositorySelectionStatus"
+          },
+          "writeAccessVerified": {
+            "type": "boolean",
+            "description": "Whether the question required SCM Write access and it was confirmed for this selection."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Validation of selectedRepositoryId against the current repository question, site and caller. Answer only when the status is ACCEPTED and the identifiers still match the question being answered.",
+        "nullable": true
       },
       "AgentSessionSearchRequest": {
         "type": "object",
@@ -100434,6 +100808,145 @@
         ],
         "type": "string",
         "description": "The planning style for the Atlassian team. This must be \u0022Scrum\u0022 or \u0022Kanban\u0022."
+      },
+      "AgentSessionPendingInteractionType": {
+        "enum": [
+          "REPOSITORY_CHOICE",
+          "QUESTION_SET",
+          "A2UI_ACTION",
+          "UNSUPPORTED"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AgentSessionPendingInteractionType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "REPOSITORY_CHOICE",
+              "name": "RepositoryChoice"
+            },
+            {
+              "value": "QUESTION_SET",
+              "name": "QuestionSet"
+            },
+            {
+              "value": "A2UI_ACTION",
+              "name": "A2UiAction"
+            },
+            {
+              "value": "UNSUPPORTED",
+              "name": "Unsupported"
+            }
+          ]
+        }
+      },
+      "AgentSessionRepositoriesConversationSnapshot": {
+        "enum": [
+          "AVAILABLE",
+          "NOT_AVAILABLE"
+        ],
+        "type": "string",
+        "description": "AVAILABLE: the authorized conversation and a complete visible message page were read for the current repository action. NOT\\_AVAILABLE: that history could not be projected; no repository lookup ran.",
+        "x-ms-enum": {
+          "name": "AgentSessionRepositoriesConversationSnapshot",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "AVAILABLE",
+              "name": "Available"
+            },
+            {
+              "value": "NOT_AVAILABLE",
+              "name": "NotAvailable"
+            }
+          ]
+        }
+      },
+      "AgentSessionRepositoriesStateSource": {
+        "enum": [
+          "CONVERSATION",
+          "ASSOCIATION"
+        ],
+        "type": "string",
+        "description": "CONVERSATION: state came from the current authorized conversation read. ASSOCIATION: no current conversation state was available, so public association state is shown.",
+        "x-ms-enum": {
+          "name": "AgentSessionRepositoriesStateSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "CONVERSATION",
+              "name": "Conversation"
+            },
+            {
+              "value": "ASSOCIATION",
+              "name": "Association"
+            }
+          ]
+        }
+      },
+      "AgentSessionRepositorySearchStatus": {
+        "enum": [
+          "COMPLETE",
+          "INCOMPLETE",
+          "NOT_AVAILABLE"
+        ],
+        "type": "string",
+        "description": "COMPLETE: all eligible candidates in this bounded DevAI response were checked; this does not mean every connected repository was enumerated. INCOMPLETE: a provider or permission lookup failed, or a known bound was reached; only verified matches are returned, so try a narrower search. NOT\\_AVAILABLE: the session has no current repository question that can be answered here; no search ran.",
+        "x-ms-enum": {
+          "name": "AgentSessionRepositorySearchStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "COMPLETE",
+              "name": "Complete"
+            },
+            {
+              "value": "INCOMPLETE",
+              "name": "Incomplete"
+            },
+            {
+              "value": "NOT_AVAILABLE",
+              "name": "NotAvailable"
+            }
+          ]
+        }
+      },
+      "AgentSessionRepositorySelectionStatus": {
+        "enum": [
+          "ACCEPTED",
+          "DENIED",
+          "NOT_FOUND",
+          "UNAVAILABLE",
+          "NOT_AVAILABLE"
+        ],
+        "type": "string",
+        "description": "ACCEPTED: the repository is connected to this site, offered by the question and readable by you, and any SCM Write access the question requires was confirmed. DENIED: required SCM access is missing. NOT\\_FOUND: the ID is not a connected repository that this question accepts. UNAVAILABLE: access could not be verified; do not answer. NOT\\_AVAILABLE: the session has no current repository question that can be answered here.",
+        "x-ms-enum": {
+          "name": "AgentSessionRepositorySelectionStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ACCEPTED",
+              "name": "Accepted"
+            },
+            {
+              "value": "DENIED",
+              "name": "Denied"
+            },
+            {
+              "value": "NOT_FOUND",
+              "name": "NotFound"
+            },
+            {
+              "value": "UNAVAILABLE",
+              "name": "Unavailable"
+            },
+            {
+              "value": "NOT_AVAILABLE",
+              "name": "NotAvailable"
+            }
+          ]
+        }
       },
       "AgentSessionSearchWorkItemErrorCode": {
         "enum": [
