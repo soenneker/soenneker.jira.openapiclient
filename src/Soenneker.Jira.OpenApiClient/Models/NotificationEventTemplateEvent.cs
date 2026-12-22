@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Jira.OpenApiClient.Models
 {
     /// <summary>
-    /// The template of the event. Only custom events configured by Jira administrators have template.
+    /// Details about a notification event.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class NotificationEventTemplateEvent : IParsable
