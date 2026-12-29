@@ -22,7 +22,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AssigneeRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/{issueIdOrKey}/assignee", pathParameters)
+        public AssigneeRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/{issueIdOrKey}/assignee{?notifyUsers*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AssigneeRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/{issueIdOrKey}/assignee", rawUrl)
+        public AssigneeRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/{issueIdOrKey}/assignee{?notifyUsers*}", rawUrl)
         {
         }
         /// <summary>
@@ -42,11 +42,11 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<UntypedNode?> PutAsync(global::Soenneker.Jira.OpenApiClient.Models.User body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<UntypedNode?> PutAsync(global::Soenneker.Jira.OpenApiClient.Models.User body, Action<RequestConfiguration<global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee.AssigneeRequestBuilder.AssigneeRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<UntypedNode> PutAsync(global::Soenneker.Jira.OpenApiClient.Models.User body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<UntypedNode> PutAsync(global::Soenneker.Jira.OpenApiClient.Models.User body, Action<RequestConfiguration<global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee.AssigneeRequestBuilder.AssigneeRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -61,11 +61,11 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(global::Soenneker.Jira.OpenApiClient.Models.User body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.Jira.OpenApiClient.Models.User body, Action<RequestConfiguration<global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee.AssigneeRequestBuilder.AssigneeRequestBuilderPutQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(global::Soenneker.Jira.OpenApiClient.Models.User body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.Jira.OpenApiClient.Models.User body, Action<RequestConfiguration<global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee.AssigneeRequestBuilder.AssigneeRequestBuilderPutQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -83,6 +83,17 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee
         public global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee.AssigneeRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Assignee.AssigneeRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Assigns an issue to a user. Use this operation when the calling user does not have the *Edit Issues* permission but has the *Assign issue* permission for the project that the issue is in.If `name` or `accountId` is set to: *  `&quot;-1&quot;`, the issue is assigned to the default assignee for the project. *  `null`, the issue is set to unassigned.This operation can be accessed anonymously.**[Permissions](#permissions) required:** *  *Browse Projects* and *Assign Issues* [ project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in. *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class AssigneeRequestBuilderPutQueryParameters 
+        {
+            #pragma warning disable CS1591
+            [QueryParameter("notifyUsers")]
+            public bool? NotifyUsers { get; set; }
+            #pragma warning restore CS1591
         }
     }
 }

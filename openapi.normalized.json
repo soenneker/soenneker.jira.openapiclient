@@ -31551,7 +31551,7 @@
     },
     "termsOfService": "https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/",
     "title": "The Jira Cloud platform REST API",
-    "version": "1001.0.0-SNAPSHOT-b645a4b125af27868e93be51f0205cb9f3c1026d"
+    "version": "1001.0.0-SNAPSHOT-e44322fa1a6ab6b451efafd75c8c47a99396b723"
   },
   "openapi": "3.0.1",
   "paths": {
@@ -50558,6 +50558,14 @@
               "default": false,
               "type": "boolean"
             }
+          },
+          {
+            "in": "query",
+            "name": "notifyUsers",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "requestBody": {
@@ -51009,7 +51017,16 @@
         "deprecated": false,
         "description": "Creates upto **50** issues and, where the option to create subtasks is enabled in Jira, subtasks. Transitions may be applied, to move the issues or subtasks to a workflow step other than the default start step, and issue properties set.\n\nThe content of each issue or subtask is defined using \u0060update\u0060 and \u0060fields\u0060. The fields that can be set in the issue or subtask are determined using the [ Get create issue metadata](#api-rest-api-3-issue-createmeta-get). These are the same fields that appear on the issues\u0027 create screens. Note that the \u0060description\u0060, \u0060environment\u0060, and any \u0060textarea\u0060 type custom fields (multi-line text fields) take Atlassian Document Format content. Single line custom fields (\u0060textfield\u0060) accept a string and don\u0027t handle Atlassian Document Format content.\n\nCreating a subtask differs from creating an issue as follows:\n\n *  \u0060issueType\u0060 must be set to a subtask issue type (use [ Get create issue metadata](#api-rest-api-3-issue-createmeta-get) to find subtask issue types).\n *  \u0060parent\u0060 the must contain the ID or key of the parent issue.\n\n**[Permissions](#permissions) required:** *Browse projects* and *Create issues* [project permissions](https://confluence.atlassian.com/x/yodKLg) for the project in which each issue or subtask is created.",
         "operationId": "createIssues",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "notifyUsers",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -52691,6 +52708,14 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "notifyUsers",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -53261,6 +53286,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "notifyUsers",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           }
         ],
@@ -55497,6 +55530,14 @@
             "name": "preferFieldAssociatedErrors",
             "schema": {
               "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "notifyUsers",
+            "schema": {
+              "default": true,
               "type": "boolean"
             }
           }

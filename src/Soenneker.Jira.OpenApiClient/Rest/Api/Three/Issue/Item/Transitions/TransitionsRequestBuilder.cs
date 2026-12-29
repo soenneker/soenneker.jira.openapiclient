@@ -22,7 +22,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Transitions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransitionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/{issueIdOrKey}/transitions{?expand*,includeUnavailableTransitions*,preferFieldAssociatedErrors*,skipRemoteOnlyCondition*,sortByOpsBarAndStatus*,transitionId*}", pathParameters)
+        public TransitionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/{issueIdOrKey}/transitions{?expand*,includeUnavailableTransitions*,notifyUsers*,preferFieldAssociatedErrors*,skipRemoteOnlyCondition*,sortByOpsBarAndStatus*,transitionId*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Transitions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransitionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/{issueIdOrKey}/transitions{?expand*,includeUnavailableTransitions*,preferFieldAssociatedErrors*,skipRemoteOnlyCondition*,sortByOpsBarAndStatus*,transitionId*}", rawUrl)
+        public TransitionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/{issueIdOrKey}/transitions{?expand*,includeUnavailableTransitions*,notifyUsers*,preferFieldAssociatedErrors*,skipRemoteOnlyCondition*,sortByOpsBarAndStatus*,transitionId*}", rawUrl)
         {
         }
         /// <summary>
@@ -163,6 +163,10 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Item.Transitions
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TransitionsRequestBuilderPostQueryParameters 
         {
+            #pragma warning disable CS1591
+            [QueryParameter("notifyUsers")]
+            public bool? NotifyUsers { get; set; }
+            #pragma warning restore CS1591
             /// <summary>EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn&apos;t part of the contract and can change without notice.</summary>
             [QueryParameter("preferFieldAssociatedErrors")]
             public bool? PreferFieldAssociatedErrors { get; set; }

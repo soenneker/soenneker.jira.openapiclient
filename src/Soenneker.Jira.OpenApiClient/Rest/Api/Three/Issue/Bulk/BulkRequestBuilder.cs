@@ -22,7 +22,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BulkRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/bulk", pathParameters)
+        public BulkRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/bulk{?notifyUsers*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BulkRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/bulk", rawUrl)
+        public BulkRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/rest/api/3/issue/bulk{?notifyUsers*}", rawUrl)
         {
         }
         /// <summary>
@@ -43,11 +43,11 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk
         /// <exception cref="global::Soenneker.Jira.OpenApiClient.Models.CreatedIssues">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Jira.OpenApiClient.Models.CreatedIssues?> PostAsync(global::Soenneker.Jira.OpenApiClient.Models.IssuesUpdateBean body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Jira.OpenApiClient.Models.CreatedIssues?> PostAsync(global::Soenneker.Jira.OpenApiClient.Models.IssuesUpdateBean body, Action<RequestConfiguration<global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk.BulkRequestBuilder.BulkRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Jira.OpenApiClient.Models.CreatedIssues> PostAsync(global::Soenneker.Jira.OpenApiClient.Models.IssuesUpdateBean body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Jira.OpenApiClient.Models.CreatedIssues> PostAsync(global::Soenneker.Jira.OpenApiClient.Models.IssuesUpdateBean body, Action<RequestConfiguration<global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk.BulkRequestBuilder.BulkRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -68,11 +68,11 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Jira.OpenApiClient.Models.IssuesUpdateBean body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Jira.OpenApiClient.Models.IssuesUpdateBean body, Action<RequestConfiguration<global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk.BulkRequestBuilder.BulkRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Jira.OpenApiClient.Models.IssuesUpdateBean body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Jira.OpenApiClient.Models.IssuesUpdateBean body, Action<RequestConfiguration<global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk.BulkRequestBuilder.BulkRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -90,6 +90,17 @@ namespace Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk
         public global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk.BulkRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Jira.OpenApiClient.Rest.Api.Three.Issue.Bulk.BulkRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Creates upto **50** issues and, where the option to create subtasks is enabled in Jira, subtasks. Transitions may be applied, to move the issues or subtasks to a workflow step other than the default start step, and issue properties set.The content of each issue or subtask is defined using `update` and `fields`. The fields that can be set in the issue or subtask are determined using the [ Get create issue metadata](#api-rest-api-3-issue-createmeta-get). These are the same fields that appear on the issues&apos; create screens. Note that the `description`, `environment`, and any `textarea` type custom fields (multi-line text fields) take Atlassian Document Format content. Single line custom fields (`textfield`) accept a string and don&apos;t handle Atlassian Document Format content.Creating a subtask differs from creating an issue as follows: *  `issueType` must be set to a subtask issue type (use [ Get create issue metadata](#api-rest-api-3-issue-createmeta-get) to find subtask issue types). *  `parent` the must contain the ID or key of the parent issue.**[Permissions](#permissions) required:** *Browse projects* and *Create issues* [project permissions](https://confluence.atlassian.com/x/yodKLg) for the project in which each issue or subtask is created.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BulkRequestBuilderPostQueryParameters 
+        {
+            #pragma warning disable CS1591
+            [QueryParameter("notifyUsers")]
+            public bool? NotifyUsers { get; set; }
+            #pragma warning restore CS1591
         }
     }
 }
